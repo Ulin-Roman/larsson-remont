@@ -37,7 +37,7 @@
       delay: 10
     })
   </script>
-<style>html{scroll-behavior:smooth;scroll-padding-top:90px} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head>
+<style>html{scroll-behavior:smooth;scroll-padding-top:90px} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><style>#back-to-top{position:fixed;right:24px;bottom:112px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:linear-gradient(150deg,#159caa,#006975);color:#fff;box-shadow:0 5px 16px rgba(0,105,117,.28);cursor:pointer;z-index:998;transition:transform .2s,box-shadow .2s}#back-to-top[hidden]{display:none}#back-to-top:hover{transform:translateY(-3px);box-shadow:0 7px 18px rgba(0,105,117,.38)}#back-to-top:focus-visible{outline:3px solid #0c8799;outline-offset:3px}@media(max-width:767px){#back-to-top{right:16px;bottom:96px;width:44px;height:44px}}@media(prefers-reduced-motion:reduce){#back-to-top{transition:none}}</style></head>
 <body>
 <!-- Yandex.Metrika counter -->
 
@@ -7101,5 +7101,5 @@
       }
     }
   </style>
-</body>
+<button id="back-to-top" type="button" aria-label="Наверх страницы" title="Наверх" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>(function(){var b=document.getElementById("back-to-top");function sync(){b.hidden=window.scrollY<400}window.addEventListener("scroll",sync,{passive:true});b.addEventListener("click",function(){if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});sync()})();</script></body>
 </html>
