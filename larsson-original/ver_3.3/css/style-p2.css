@@ -6654,3 +6654,7 @@ input:disabled {
 /* Compact gallery controls and first-screen spacing */
 .portfolio-slider-main .swiper-button-next,.portfolio-slider-main .swiper-button-prev{width:44px;height:44px;margin-top:-22px;border-radius:50%}
 @media(min-width:992px){.calculator .calculator__container{padding-top:24px}}
+
+/* Compact desktop map address; restore original hero spacing */
+@media(min-width:992px){.calculator .calculator__container{padding-top:55px}}
+@media(min-width:768px){.header-tt .header-nav>.header__address{gap:6px!important;margin-right:4px!important}.header-tt .header-nav>.header__address>img{width:26px!important;height:26px!important}.header-tt .header-nav>.header__address .header__address-text{gap:3px}.header-tt .header-nav>.header__address .header__address-text>span,.header-tt .header-nav>.header__address .header__address-text>div,.header-tt .header-nav>.header__address a{font-size:11px!important}}
