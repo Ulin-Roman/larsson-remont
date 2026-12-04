@@ -1,0 +1,189 @@
+name: Import original Larsson landing page
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-larsson-page.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: larsson-static-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare parser
+        run: python -m pip install beautifulsoup4
+      - name: Import public frontend assets only
+        shell: bash
+        run: |
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit, unquote, quote
+          from urllib.request import Request, urlopen
+          from concurrent.futures import ThreadPoolExecutor
+          import re, posixpath
+
+          origins = ['https://larsson-remont.ru', 'https://remont-pod-kluch-v-dom.ru']
+          hosts = {urlsplit(x).netloc for x in origins}
+          page_path = '/ver_3.3/remont-kvartir-pod-kluch_copy.php'
+          page_url = origins[0] + page_path
+          prefix = '/larsson-remont/larsson-original/'
+          public = Path('larsson-original')
+          public.mkdir(exist_ok=True)
+          allowed = {'avif','webp','jpg','jpeg','png','svg','gif','ico','bmp','css','js','mjs','woff','woff2','ttf','otf','eot','pdf','webmanifest'}
+          queue = {}
+          done = set()
+          failures = []
+          def read_public(path, query=''):
+              for origin in origins:
+                  try:
+                      url = origin + quote(path, safe='/%:@!$&()*+,;=-._~') + ('?' + query if query else '')
+                      req = Request(url, headers={'User-Agent':'Mozilla/5.0 (compatible; Larsson website migration)'})
+                      with urlopen(req, timeout=30) as r:
+                          if urlsplit(r.geturl()).netloc not in hosts:
+                              raise ValueError('Unexpected redirect')
+                          data = r.read(30 * 1024 * 1024 + 1)
+                          if len(data) > 30*1024*1024:
+                              raise ValueError('Asset too large')
+                          return data, r.headers.get('Content-Type','')
+                  except Exception as e:
+                      error = e
+              raise RuntimeError(str(error))
+          def asset_path(path):
+              decoded = unquote(path)
+              parts = decoded.lstrip('/').split('/')
+              if not parts or any(not p or p.startswith('.') or '\\' in p for p in parts):
+                  return None
+              suffix = parts[-1].rsplit('.', 1)[-1].lower() if '.' in parts[-1] else ''
+              return '/'.join(parts) if suffix in allowed else None
+          def rewrite(value, base=page_url, link=False):
+              if not value or value.startswith(('#','data:','javascript:','tel:','mailto:','blob:')):
+                  return value
+              try:
+                  full = urlsplit(urljoin(base,value))
+              except ValueError:
+                  return value
+              if full.scheme not in ('http','https') or full.netloc not in hosts:
+                  return value
+              path = asset_path(full.path)
+              if path:
+                  queue.setdefault(path,full.query)
+                  return prefix + quote(path,safe='/._-~') + ('?' + full.query if full.query else '') + ('#' + full.fragment if full.fragment else '')
+              if full.path == page_path and link:
+                  return '/larsson-remont/' + ('?' + full.query if full.query else '') + ('#' + full.fragment if full.fragment else '')
+              return origins[0] + full.path + ('?' + full.query if full.query else '') + ('#' + full.fragment if full.fragment else '')
+          url_re = re.compile(r'''url\(\s*(["']?)([^)"']+?)\1\s*\)''',re.I)
+          import_re = re.compile(r'''(@import\s+)(["'])([^"']+)\2''',re.I)
+          def styles(text,base):
+              text = url_re.sub(lambda m:'url("' + rewrite(m.group(2).strip(),base) + '")',text)
+              return import_re.sub(lambda m:m.group(1)+m.group(2)+rewrite(m.group(3),base)+m.group(2),text)
+          raw, content_type = read_public(page_path)
+          if len(raw)<100000:
+              raise RuntimeError('Source did not return expected full landing page')
+          soup = BeautifulSoup(raw,'html.parser')
+          if not soup.body or not soup.find(id='portfolio') or not soup.find(id='rates'):
+              raise RuntimeError('Expected landing page sections missing')
+          tracker = re.compile(r'mc\.yandex\.|metrika|roistat|googletagmanager|google-analytics',re.I)
+          for tag in list(soup.find_all('script')):
+              if tracker.search(tag.get('src','')+' '+(tag.string or '')):
+                  tag.decompose()
+          for tag in list(soup.find_all('noscript')):
+              if tracker.search(str(tag)):
+                  tag.decompose()
+          for tag in soup.find_all('base'):
+              tag.decompose()
+          for tag in soup.find_all(True):
+              if tag.name == 'form':
+                  tag['action'] = '#'
+              for key in ('src','href','poster','data-src','data-lazy','data-bg','data-background','data-image','data-url','data-href'):
+                  if isinstance(tag.get(key),str):
+                      tag[key] = rewrite(tag[key], link=(tag.name=='a' and key=='href'))
+              for key in ('srcset','data-srcset'):
+                  if tag.get(key) and not tag[key].startswith('data:'):
+                      entries = []
+                      for item in tag[key].split(','):
+                          fields = item.strip().split(None,1)
+                          if fields:
+                              entries.append(rewrite(fields[0])+(' '+fields[1] if len(fields)>1 else ''))
+                      tag[key] = ', '.join(entries)
+              if tag.get('style'):
+                  tag['style'] = styles(tag['style'],page_url)
+          for tag in soup.find_all('style'):
+              if tag.string:
+                  tag.string.replace_with(styles(str(tag.string),page_url))
+          # Static preview must not send leads to a PHP backend or duplicate production analytics.
+          preview = soup.new_tag('script')
+          preview.string = "window.ym=window.ym||function(){};document.addEventListener('submit',function(e){if(e.target&&e.target.tagName==='FORM'){e.preventDefault();e.stopImmediatePropagation();alert('Это копия для проверки. Отправка напрямую из форм PHP пока не подключена.')}} ,true);"
+          soup.head.insert(0,preview)
+          csp = soup.new_tag('meta')
+          csp['http-equiv']='Content-Security-Policy'
+          csp['content']="form-action 'none'"
+          soup.head.insert(0,csp)
+          html = str(soup)
+          if 'Ремонт квартир' not in html:
+              raise RuntimeError('Unexpected contents')
+
+          def download(item):
+              path, query = item
+              try:
+                  data, ctype = read_public('/'+path,query)
+                  if 'text/html' in ctype.lower() and not path.endswith('.svg'):
+                      raise ValueError('Got HTML instead of an asset')
+                  return path,data,None
+              except Exception as e:
+                  return path,None,str(e)
+          while True:
+              batch = [(path,query) for path,query in queue.items() if path not in done]
+              if not batch:
+                  break
+              if len(done)+len(batch)>2000:
+                  raise RuntimeError('Asset count exceeded safe migration limit')
+              print('Importing',len(batch),'assets',flush=True)
+              with ThreadPoolExecutor(max_workers=12) as pool:
+                  for path,data,error in pool.map(download,batch):
+                      done.add(path)
+                      if error:
+                          failures.append((path,error))
+                          continue
+                      dest=public/path
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      if path.lower().endswith('.css'):
+                          data=styles(data.decode('utf-8','replace'),origins[0]+'/'+path).encode('utf-8')
+                      dest.write_bytes(data)
+          for path,error in failures:
+              print('Missing:',path,error)
+          critical=[p for p,e in failures if p.endswith(('.css','.js'))]
+          if critical:
+              raise RuntimeError('Failed to retrieve critical styles/scripts: '+', '.join(critical))
+          if len(done)-len(failures)<20:
+              raise RuntimeError('Too few assets for complete page; refusing to replace homepage')
+          # Keep source reference for any unavailable image rather than linking to a nonexistent local file.
+          if failures:
+              for path,error in failures:
+                  local=prefix+quote(path,safe='/._-~')
+                  remote=origins[0]+'/'+quote(path,safe='/._-~')
+                  html=html.replace(local,remote)
+              for file in public.rglob('*.css'):
+                  data=file.read_text(encoding='utf-8')
+                  for path,error in failures:
+                      data=data.replace(prefix+quote(path,safe='/._-~'),origins[0]+'/'+quote(path,safe='/._-~'))
+                  file.write_text(data,encoding='utf-8')
+          Path('index.html').write_text(html,encoding='utf-8')
+          print('Imported',len(done)-len(failures),'assets; missing',len(failures),'HTML bytes',len(html.encode('utf-8')))
+          PY
+      - name: Commit the static snapshot
+        run: |
+          git config user.name 'Larsson site import'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html larsson-original
+          if git diff --cached --quiet; then
+            echo 'No changes'
+          else
+            git commit -m 'Import original Larsson landing page and frontend resources'
+            git push origin HEAD:main
+          fi
