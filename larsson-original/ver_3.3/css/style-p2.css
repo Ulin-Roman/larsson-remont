@@ -6674,3 +6674,7 @@ input:disabled {
 .calculator .calculator__container .calc>.row{flex:1}
 .calculator .calculator__container .calc_footer{margin-top:20px}
 }
+
+/* Center services menu chevron optically and preserve its rotation */
+.header-tt .services-menu summary span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 12px;width:12px;height:12px;font-size:0!important;line-height:0!important;vertical-align:middle;transform-origin:50% 50%}
+.header-tt .services-menu summary span::before{content:"";display:block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-1.5px) rotate(45deg)}
