@@ -1,0 +1,63 @@
+/* Contained Artson widget; avoids inheriting legacy quiz and button rules. */
+#artson-estimate-widget,#artson-estimate-widget *{box-sizing:border-box}
+#artson-estimate-widget{position:fixed;right:24px;bottom:max(20px,env(safe-area-inset-bottom));z-index:999;color:#1c2531;font:400 14px/1.4 Arial,sans-serif;text-align:left;max-width:calc(100vw - 48px)}
+#artson-estimate-widget [hidden]{display:none!important}
+#artson-estimate-widget button,#artson-estimate-widget input,#artson-estimate-widget textarea{font:inherit}
+#artson-estimate-widget button,#artson-estimate-widget a{touch-action:manipulation}
+#artson-estimate-widget button{cursor:pointer}
+#artson-estimate-widget button:focus-visible,#artson-estimate-widget a:focus-visible,#artson-estimate-widget input:focus-visible{outline:3px solid #69a4ed;outline-offset:3px}
+#artson-estimate-widget .aew-launch{display:flex;align-items:center;gap:11px;padding:11px 14px 11px 11px;border:1px solid #e0e9f4;border-radius:14px;background:#fff;box-shadow:0 5px 25px #143c7528;color:#182b44;text-align:left;width:max-content;max-width:100%;margin-left:auto}
+#artson-estimate-widget .aew-launch-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:11px;background:linear-gradient(150deg,#2875cf,#155bb5);color:#fff}
+#artson-estimate-widget .aew-launch-icon svg{width:25px;height:25px}
+#artson-estimate-widget .aew-launch-text{display:grid;gap:2px}
+#artson-estimate-widget .aew-launch-text strong{font-size:14px;font-weight:700}
+#artson-estimate-widget .aew-launch-text small{font-size:11px;color:#5b6879}
+#artson-estimate-widget .aew-launch-chevron{color:#155bb5;font-size:25px;margin-left:2px;font-weight:400;line-height:1}
+#artson-estimate-widget .aew-panel{width:380px;max-width:100%;max-height:min(720px,calc(100dvh - 35px));overflow:auto;background:#fff;border:1px solid #dce5f0;border-radius:17px;box-shadow:0 12px 45px #142d5040}
+#artson-estimate-widget .aew-header{padding:15px 18px;border-radius:16px 16px 0 0;background:linear-gradient(135deg,#2072c9,#1556a2);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#artson-estimate-widget .aew-header div{min-width:0;display:flex;flex-direction:column;gap:1px}
+#artson-estimate-widget .aew-header div span{font-size:11px;letter-spacing:.1em;font-weight:600;opacity:.85}
+#artson-estimate-widget .aew-header strong{font-size:18px;font-weight:700;line-height:1.25}
+#artson-estimate-widget .aew-close{border:0;background:#ffffff24;color:#fff;border-radius:9px;width:36px;height:36px;line-height:1;font-size:26px;font-weight:400;padding:0;flex:none}
+#artson-estimate-widget .aew-content{padding:19px}
+#artson-estimate-widget .aew-progress-info{display:flex;justify-content:space-between;gap:10px;color:#667282;font-size:12px;font-weight:600;margin-bottom:7px}
+#artson-estimate-widget .aew-progress{display:block;width:100%;height:7px;border:0;border-radius:999px;background:#e7effa;appearance:none;overflow:hidden;margin-bottom:20px;accent-color:#155bb5}
+#artson-estimate-widget .aew-progress::-webkit-progress-bar{background:#e7effa}
+#artson-estimate-widget .aew-progress::-webkit-progress-value{background:#155bb5;border-radius:999px}
+#artson-estimate-widget .aew-progress::-moz-progress-bar{background:#155bb5;border-radius:999px}
+#artson-estimate-widget .aew-question{font-size:21px;line-height:1.25;font-weight:700;color:#1c2531;margin:0 0 8px;padding:0}
+#artson-estimate-widget .aew-question:focus{outline:none}
+#artson-estimate-widget .aew-help{font-size:13px;line-height:1.45;color:#5c6878;margin:0 0 15px}
+#artson-estimate-widget .aew-options{display:grid;gap:8px;border:0;margin:0;padding:0;min-width:0}
+#artson-estimate-widget .aew-option{display:flex;gap:10px;align-items:center;min-height:47px;border:1px solid #e2e8f1;background:#fff;border-radius:10px;padding:10px 12px;margin:0;cursor:pointer}
+#artson-estimate-widget .aew-option:has(input:checked){border-color:#155bb5;background:#eef6ff}
+#artson-estimate-widget .aew-option input{appearance:auto;position:static;display:block;opacity:1;visibility:visible;width:16px;height:16px;flex:none;margin:0;accent-color:#155bb5}
+#artson-estimate-widget .aew-option span{min-width:0;display:grid;gap:1px}
+#artson-estimate-widget .aew-option strong{font-size:14px;color:#213247;font-weight:600;line-height:1.3}
+#artson-estimate-widget .aew-option small{font-size:11px;line-height:1.35;color:#667282}
+#artson-estimate-widget .aew-area label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:#324258}
+#artson-estimate-widget #aew-area-number{display:block;width:100%;height:46px;border:1px solid #c9d7e8;border-radius:9px;padding:8px 12px;color:#1c2531;background:#fff;font-size:19px}
+#artson-estimate-widget #aew-area-range{display:block;width:100%;height:26px;background:transparent;margin:15px 0 0;padding:0;accent-color:#155bb5;cursor:pointer}
+#artson-estimate-widget .aew-range-labels{display:flex;justify-content:space-between;font-size:11px;color:#667282}
+#artson-estimate-widget .aew-actions{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:18px}
+#artson-estimate-widget .aew-primary,#artson-estimate-widget .aew-secondary{font-size:14px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:10px;line-height:1.3;padding:10px 12px;margin:0}
+#artson-estimate-widget .aew-primary{background:linear-gradient(135deg,#2574cd,#155bb5);border:1px solid #155bb5;color:#fff}
+#artson-estimate-widget .aew-secondary{background:#fff;border:1px solid #c8d5e6;color:#155bb5}
+#artson-estimate-widget button:disabled{opacity:.45;cursor:not-allowed}
+#artson-estimate-widget .aew-price{display:grid;gap:4px;background:#edf5ff;border-radius:11px;padding:14px;margin:14px 0;color:#184f92}
+#artson-estimate-widget .aew-price strong{font-size:22px;line-height:1.2;font-weight:700}
+#artson-estimate-widget .aew-price span{font-size:12px;line-height:1.3;color:#4e6381}
+#artson-estimate-widget .aew-summary{margin:0 0 12px;padding:0;display:grid}
+#artson-estimate-widget .aew-summary div{display:grid;grid-template-columns:72px 1fr;gap:6px;padding:7px 0;border-bottom:1px solid #e6edf7;line-height:1.35;font-size:12px}
+#artson-estimate-widget .aew-summary dt{color:#657182;font-weight:400;margin:0}
+#artson-estimate-widget .aew-summary dd{margin:0;color:#1c2531;text-align:right;font-weight:600}
+#artson-estimate-widget .aew-phone,#artson-estimate-widget .aew-copy{width:100%;margin-bottom:8px}
+#artson-estimate-widget .aew-status{color:#6a7584;font-size:11px;text-align:center;margin:7px 0 12px}
+#artson-estimate-widget .aew-result-nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+#artson-estimate-widget .aew-link{border:0;background:transparent;color:#155bb5;font-size:12px;font-weight:600;padding:4px 0;text-decoration:underline}
+#artson-estimate-widget .aew-copy-text{border:1px solid #c8d5e6;border-radius:8px;padding:8px;color:#1c2531;width:100%;height:100px;font-size:12px}
+#artson-estimate-widget .aew-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+html.ae-gallery-open #artson-estimate-widget,body.ae-gallery-open #artson-estimate-widget,body.fancybox-active #artson-estimate-widget,body.modal-open #artson-estimate-widget,body:has(.fancybox-container.fancybox-is-open) #artson-estimate-widget,body:has(.modal.show) #artson-estimate-widget{visibility:hidden;pointer-events:none}
+body:has(#artson-estimate-widget[data-open="true"]) #back-to-top{visibility:hidden}
+@media(hover:hover){#artson-estimate-widget .aew-launch:hover,#artson-estimate-widget .aew-option:hover{border-color:#8cb4e6}#artson-estimate-widget .aew-primary:not(:disabled):hover{background:#104b95}#artson-estimate-widget .aew-secondary:not(:disabled):hover{background:#f0f6ff}}
+@media(max-width:767px){#artson-estimate-widget{right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}#artson-estimate-widget .aew-panel{max-height:calc(100dvh - 24px)}#artson-estimate-widget .aew-launch{padding:9px 10px;gap:8px;border-radius:12px}#artson-estimate-widget .aew-launch-icon{width:35px;height:35px;border-radius:9px}#artson-estimate-widget .aew-launch-icon svg{width:22px;height:22px}#artson-estimate-widget .aew-launch-text strong{font-size:13px}#artson-estimate-widget .aew-launch-text small{font-size:10px}#artson-estimate-widget .aew-content{padding:16px}#artson-estimate-widget .aew-price strong{font-size:20px}}
