@@ -641,6 +641,7 @@ $(document).ready(function () {
       const thumb = elem.querySelector(".portfolio-slider-thumbs");
       const nextTh = elem.querySelector(".portfolio-slider-thumbs__container .swiper-button-next");
       const prevTh = elem.querySelector(".portfolio-slider-thumbs__container .swiper-button-prev");
+      if(!main||!thumb||!nextM||!prevM||!nextTh||!prevTh) return;
       const j = $(this).attr("data-swiper");
       const swiper = new Swiper(thumb, {
         spaceBetween: 10,
