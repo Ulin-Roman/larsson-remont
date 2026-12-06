@@ -3,9 +3,9 @@
 .artson-service-hero__media{position:absolute;z-index:-1;inset:0 0 0 auto;width:69%;pointer-events:none;overflow:hidden;background:#f2f4f5}
 .artson-service-hero__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center right}
 .artson-service-hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 9%,rgba(255,255,255,.88) 22%,rgba(255,255,255,.54) 36%,rgba(255,255,255,0) 55%)}
-.artson-service-hero>.container{position:relative;z-index:1;width:100%;padding-top:48px;padding-bottom:48px}
+.artson-service-hero>.container{position:relative;z-index:1;margin-inline:auto;padding-top:48px;padding-bottom:48px}
 .artson-service-hero__copy{width:54%;max-width:640px}
-.artson-service-hero h1{color:#1a1a1a;font-size:clamp(34px,3.25vw,52px);line-height:1.12;letter-spacing:-.025em;max-width:640px;margin:0 0 18px;font-weight:700}
+.artson-service-hero h1{color:#1a1a1a;font-size:clamp(34px,3.25vw,52px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance;max-width:640px;margin:0 0 18px;font-weight:700}
 .artson-service-hero__lead{color:#42484f;font-size:clamp(16px,1.38vw,19px);line-height:1.55;max-width:590px;margin:0 0 22px}
 .artson-service-hero__measure{display:inline-flex;align-items:center;gap:8px;border-radius:30px;background:#e8f3ff;color:#155bb5;font-size:19px;font-weight:700;line-height:1.3;padding:7px 14px;margin:0 0 18px}
 .artson-service-hero__benefits{display:grid;gap:10px;list-style:none;padding:0;margin:0 0 28px;max-width:590px}
