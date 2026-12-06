@@ -7,8 +7,8 @@
 #artson-estimate-widget button{cursor:pointer}
 #artson-estimate-widget button:focus-visible,#artson-estimate-widget a:focus-visible,#artson-estimate-widget input:focus-visible{outline:3px solid #69a4ed;outline-offset:3px}
 #artson-estimate-widget .aew-launch{display:flex;align-items:center;gap:11px;padding:11px 14px 11px 11px;border:1px solid #e0e9f4;border-radius:14px;background:#fff;box-shadow:0 5px 25px #143c7528;color:#182b44;text-align:left;width:max-content;max-width:100%;margin-left:auto}
-#artson-estimate-widget .aew-launch-icon{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:11px;background:linear-gradient(150deg,#2875cf,#155bb5);color:#fff}
-#artson-estimate-widget .aew-launch-icon svg{width:25px;height:25px}
+#artson-estimate-widget .aew-launch-icon{width:43px;height:43px;flex:none;display:block;overflow:hidden;border-radius:50%;background:#e3eaf2}
+#artson-estimate-widget .aew-launch-icon img{width:100%;height:100%;object-fit:cover;object-position:37% 50%;display:block;transform:scale(1.27);transform-origin:50% 46%}
 #artson-estimate-widget .aew-launch-text{display:grid;gap:2px}
 #artson-estimate-widget .aew-launch-text strong{font-size:14px;font-weight:700}
 #artson-estimate-widget .aew-launch-text small{font-size:11px;color:#5b6879}
@@ -51,16 +51,27 @@
 #artson-estimate-widget .aew-summary div{display:grid;grid-template-columns:72px 1fr;gap:6px;padding:7px 0;border-bottom:1px solid #e6edf7;line-height:1.35;font-size:12px}
 #artson-estimate-widget .aew-summary dt{color:#657182;font-weight:400;margin:0}
 #artson-estimate-widget .aew-summary dd{margin:0;color:#1c2531;text-align:right;font-weight:600}
-#artson-estimate-widget .aew-phone,#artson-estimate-widget .aew-copy{width:100%;margin-bottom:8px}
+#artson-estimate-widget .aew-result-cta{display:grid;gap:8px;margin:12px 0 0}
+#artson-estimate-widget .aew-result-cta>*{width:100%;margin:0}
 #artson-estimate-widget .aew-status{color:#6a7584;font-size:11px;text-align:center;margin:7px 0 12px}
+#artson-estimate-widget .aew-status-demo{padding:9px 10px;color:#345674;background:#edf5ff;border-radius:8px;line-height:1.45}
 #artson-estimate-widget .aew-result-nav{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
 #artson-estimate-widget .aew-link{border:0;background:transparent;color:#155bb5;font-size:12px;font-weight:600;padding:4px 0;text-decoration:underline}
-#artson-estimate-widget .aew-copy-text{border:1px solid #c8d5e6;border-radius:8px;padding:8px;color:#1c2531;width:100%;height:100px;font-size:12px}
 #artson-estimate-widget .aew-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 html.ae-gallery-open #artson-estimate-widget,body.ae-gallery-open #artson-estimate-widget,body.fancybox-active #artson-estimate-widget,body.modal-open #artson-estimate-widget,body:has(.fancybox-container.fancybox-is-open) #artson-estimate-widget,body:has(.modal.show) #artson-estimate-widget{visibility:hidden;pointer-events:none}
 body:has(#artson-estimate-widget[data-open="true"]) #back-to-top{visibility:hidden}
 @media(hover:hover){#artson-estimate-widget .aew-launch:hover,#artson-estimate-widget .aew-option:hover{border-color:#8cb4e6}#artson-estimate-widget .aew-primary:not(:disabled):hover{background:#104b95}#artson-estimate-widget .aew-secondary:not(:disabled):hover{background:#f0f6ff}}
-@media(max-width:767px){#artson-estimate-widget{right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}#artson-estimate-widget .aew-panel{max-height:calc(100dvh - 24px)}#artson-estimate-widget .aew-launch{padding:9px 10px;gap:8px;border-radius:12px}#artson-estimate-widget .aew-launch-icon{width:35px;height:35px;border-radius:9px}#artson-estimate-widget .aew-launch-icon svg{width:22px;height:22px}#artson-estimate-widget .aew-launch-text strong{font-size:13px}#artson-estimate-widget .aew-launch-text small{font-size:10px}#artson-estimate-widget .aew-content{padding:16px}#artson-estimate-widget .aew-price strong{font-size:20px}}
+@media(max-width:767px){#artson-estimate-widget{right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}#artson-estimate-widget .aew-panel{max-height:calc(100dvh - 24px)}#artson-estimate-widget .aew-launch{padding:9px 10px;gap:8px;border-radius:12px}#artson-estimate-widget .aew-launch-icon{width:35px;height:35px}#artson-estimate-widget .aew-launch-text strong{font-size:13px}#artson-estimate-widget .aew-launch-text small{font-size:10px}#artson-estimate-widget .aew-content{padding:16px}#artson-estimate-widget .aew-price strong{font-size:20px}}
 /* Fixed insets use the actual layout viewport, even when a desktop scrollbar
    is present during narrow-screen preview. Keep the empty launcher area inert. */
 @media(max-width:767px){#artson-estimate-widget{left:12px;right:12px;width:auto;max-width:none;pointer-events:none}#artson-estimate-widget .aew-panel{width:100%;max-width:100%;pointer-events:auto}#artson-estimate-widget .aew-launch{pointer-events:auto}}
+/* Final, demonstration-only contact step. */
+#artson-estimate-widget .aew-contact{display:grid;gap:6px}
+#artson-estimate-widget .aew-contact label{font-size:13px;font-weight:600;color:#324258;margin:3px 0 0}
+#artson-estimate-widget .aew-contact label span{color:#155bb5}
+#artson-estimate-widget .aew-contact input{display:block;width:100%;min-width:0;height:46px;border:1px solid #c9d7e8;border-radius:9px;padding:10px 12px;color:#1c2531;background:#fff;font-size:16px}
+#artson-estimate-widget .aew-contact input[aria-invalid="true"]{border-color:#b64242}
+#artson-estimate-widget .aew-contact small{color:#657182;font-size:11px;line-height:1.35}
+#artson-estimate-widget .aew-input-error{font-size:11px;color:#a12727;line-height:1.35}
+#artson-estimate-widget .aew-input-error:empty{display:none}
+#artson-estimate-widget .aew-demo-note{padding:10px 12px;margin:15px 0 0;background:#edf5ff;color:#345674;border-radius:9px;font-size:12px;line-height:1.45}
