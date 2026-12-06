@@ -1,53 +1,5 @@
 'use strict';
 
-// Artson route aliases: forward only the twelve retired legacy directories.
-(() => {
-  const routes = new Map([
-    ['dizaynerskiy-remont-kvartiry', 'dizajnerskij-remont.html'],
-    ['kapitalnyy-remont-kvartiry', 'kapitalnyj-remont.html'],
-    ['kontakty', 'index.html#contacts'],
-    ['portfolio', 'portfolio.html#portfolio'],
-    ['proekt-korovinskoe', 'remont-odnokomnatnoj-kvartiry.html#portfolio'],
-    ['proekt-novoslobodskaya', 'dizajnerskij-remont.html#portfolio'],
-    ['proekt-vtb-arena', 'kapitalnyj-remont.html#portfolio'],
-    ['proekt-zilart', 'remont-dvuhkomnatnoj-kvartiry.html#portfolio'],
-    ['remont-kvartiry-pod-klyuch', 'index.html'],
-    ['remont-v-novostroyke', 'remont-novostrojki.html'],
-    ['remont-vtorichnogo-zhilya', 'remont-vtorichki.html'],
-    ['smeta', 'index.html#estimate']
-  ]);
-  const hashes = new Map([
-    ['#projects', '#portfolio'], ['#raschet', '#estimate'],
-    ['#stoimost', '#pricing'], ['#included', '#pricing'],
-    ...['#main', '#portfolio', '#estimate', '#pricing', '#stages',
-      '#team', '#process', '#video-reviews', '#reviews', '#services',
-      '#faq', '#contacts'].map(hash => [hash, hash])
-  ]);
-  const cleanPath = location.pathname.replace(/\/index\.html$/i, '/').replace(/\/+$/, '');
-  const cut = cleanPath.lastIndexOf('/');
-  const slug = cleanPath.slice(cut + 1);
-  const route = routes.get(slug);
-  if (!route) return;
-  const target = new URL(cleanPath.slice(0, cut + 1) + route, location.origin);
-  for (const [name, value] of new URLSearchParams(location.search)) {
-    if (/^(utm_[a-z0-9_]{1,40}|yclid)$/i.test(name)) target.searchParams.append(name, value.slice(0, 500));
-  }
-  const translatedHash = hashes.get(location.hash);
-  if (translatedHash) {
-    // The standalone gallery only contains portfolio, estimate, stages, contacts and main.
-    const galleryHashAllowed = new Set(['#portfolio', '#estimate', '#stages', '#contacts', '#main']);
-    if (slug === 'portfolio' && !galleryHashAllowed.has(translatedHash)) {
-      target.pathname = cleanPath.slice(0, cut + 1) + 'index.html';
-    }
-    target.hash = translatedHash;
-  }
-  location.replace(target.href);
-})();
-
-// Original legacy script follows unchanged.
-
-'use strict';
-
 const attributionPattern = /^(utm_[a-z0-9_]{1,40}|yclid)$/i;
 const attributionStorageKey = 'larsson-remont:campaign';
 const currentAttribution = [...new URLSearchParams(location.search)]
