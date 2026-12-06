@@ -1,0 +1,23 @@
+/* Artson: first screen for individual service pages only. */
+.artson-service-hero{position:relative;isolation:isolate;overflow:hidden;margin:0;padding:0;background:#fff;min-height:clamp(560px,46vw,680px);display:flex;align-items:center}
+.artson-service-hero__media{position:absolute;z-index:-1;inset:0 0 0 auto;width:69%;pointer-events:none;overflow:hidden;background:#f2f4f5}
+.artson-service-hero__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center right}
+.artson-service-hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 9%,rgba(255,255,255,.88) 22%,rgba(255,255,255,.54) 36%,rgba(255,255,255,0) 55%)}
+.artson-service-hero>.container{position:relative;z-index:1;width:100%;padding-top:48px;padding-bottom:48px}
+.artson-service-hero__copy{width:54%;max-width:640px}
+.artson-service-hero h1{color:#1a1a1a;font-size:clamp(34px,3.25vw,52px);line-height:1.12;letter-spacing:-.025em;max-width:640px;margin:0 0 18px;font-weight:700}
+.artson-service-hero__lead{color:#42484f;font-size:clamp(16px,1.38vw,19px);line-height:1.55;max-width:590px;margin:0 0 22px}
+.artson-service-hero__measure{display:inline-flex;align-items:center;gap:8px;border-radius:30px;background:#e8f3ff;color:#155bb5;font-size:19px;font-weight:700;line-height:1.3;padding:7px 14px;margin:0 0 18px}
+.artson-service-hero__benefits{display:grid;gap:10px;list-style:none;padding:0;margin:0 0 28px;max-width:590px}
+.artson-service-hero__benefits li{display:flex;align-items:flex-start;gap:12px;font-size:clamp(15px,1.3vw,17px);font-weight:500;line-height:1.4;color:#222}
+.artson-service-hero__benefits li::before{content:"";display:block;flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#e3f0ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155bb5' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/17px 17px no-repeat}
+.artson-service-hero__actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 23px}
+.artson-service-hero__actions .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:50px;padding:14px 30px;font-size:16px;max-width:100%;width:auto}
+.artson-service-hero__trust{max-width:510px}
+.artson-service-hero__trust .first-rating{margin:0;padding:0;width:100%;max-width:510px}
+.artson-service-hero__trust .rating-top{margin:0;padding:0}
+@media(max-width:1199px){.artson-service-hero__copy{width:57%}.artson-service-hero__media{width:67%}.artson-service-hero__media::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 13%,rgba(255,255,255,.88) 29%,rgba(255,255,255,.48) 43%,rgba(255,255,255,0) 60%)}}
+@media(max-width:991px) and (min-width:769px){.artson-service-hero__copy{width:62%}.artson-service-hero__media{width:62%}.artson-service-hero>.container{padding-top:36px;padding-bottom:40px}.artson-service-hero__trust .first-rating{display:none}.artson-service-hero__trust .rating-top{display:flex;gap:7px}}
+@media(max-width:768px){.artson-service-hero{display:block;min-height:0}.artson-service-hero__media{inset:0 0 auto;width:100%;height:clamp(230px,54vw,360px)}.artson-service-hero__media img{object-position:center 48%}.artson-service-hero__media::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,.3) 52%,rgba(255,255,255,.96) 87%,#fff 100%)}.artson-service-hero>.container{padding-top:clamp(206px,48vw,314px);padding-bottom:32px}.artson-service-hero__copy{width:100%;max-width:none}.artson-service-hero h1{font-size:clamp(28px,6.2vw,38px);line-height:1.16;margin-bottom:14px}.artson-service-hero__lead{font-size:16px;line-height:1.48;margin-bottom:18px}.artson-service-hero__measure{font-size:17px;margin-bottom:15px}.artson-service-hero__benefits{gap:9px;margin-bottom:22px}.artson-service-hero__benefits li{font-size:15px}.artson-service-hero__actions{margin-bottom:18px}.artson-service-hero__actions .btn{width:100%;padding:12px 15px}.artson-service-hero__trust{max-width:100%}.artson-service-hero__trust .rating-top{display:flex;justify-content:space-between;width:100%;gap:6px}.artson-service-hero__trust .first-rating{display:none}}
+@media(prefers-reduced-motion:reduce){.artson-service-hero *{scroll-behavior:auto}}
+
