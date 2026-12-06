@@ -1,0 +1,68 @@
+/* Separate mobile Artson navigation. Desktop remains unchanged. */
+.artson-mobile-header{display:none!important}
+@media(max-width:767px){
+  html.amh-menu-open-lock,html.amh-menu-open-lock body{overflow:hidden!important;overscroll-behavior:none}
+  header#header.header-tt{position:sticky!important;top:0!important;z-index:1050!important;background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;overflow:visible!important;box-shadow:0 1px 0 rgba(28,50,76,.07)}
+  header#header.header-tt>.container{display:none!important}
+  .header-bottom--mob,.header__bottom-menu,.header-menu__nav-mob{display:none!important;margin:0!important;padding:0!important;height:0!important;min-height:0!important}
+  header#header .artson-mobile-header{width:100%;height:58px;box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between;gap:6px;padding:0 12px;max-width:100%;white-space:nowrap;color:#18212c;font:inherit}
+  .artson-mobile-header :where(a,button,summary){-webkit-tap-highlight-color:transparent}
+  .artson-mobile-header :where(a,button,summary):focus-visible{outline:2px solid #155bb5;outline-offset:3px;border-radius:6px}
+  header#header .amh-logo{flex:0 1 105px;min-width:0;max-width:105px;display:flex;align-items:center;justify-content:flex-start;text-decoration:none!important;margin:0;padding:0;line-height:1}
+  header#header .amh-logo img{width:100%;height:auto;object-fit:contain;max-height:38px;max-width:105px;display:block}
+  header#header .amh-phone{font-size:12px;font-weight:700;line-height:1.2;letter-spacing:-.25px;white-space:nowrap;color:#202a36!important;text-decoration:none!important;display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;flex:0 0 auto;padding:0;margin:0}
+  header#header .amh-phone svg{width:13px;height:13px;flex:none;color:#155bb5}
+  header#header .amh-socials{display:flex;flex:0 0 auto;align-items:center;gap:5px;margin:0;padding:0}
+  .artson-mobile-header .amh-social{display:flex;flex:none;width:31px;height:34px;align-items:center;justify-content:center;border-radius:50%;padding:0;margin:0;text-decoration:none!important}
+  .artson-mobile-header .amh-social img{display:block;width:30px;height:30px;max-width:100%;max-height:100%;object-fit:contain;border-radius:50%}
+  header#header .amh-menu-open,header#header .amh-menu-close{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;width:36px;padding:0;border:0;border-radius:8px;background:transparent;color:#202a36;box-shadow:none;cursor:pointer}
+  header#header .amh-menu-open:active,header#header .amh-menu-close:active{background:#edf3fa}
+  .amh-drawer{position:fixed!important;inset:0 0 0 auto!important;margin:0!important;max-width:none!important;width:min(88vw,360px);height:100vh;height:100dvh;max-height:none!important;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border:0!important;border-radius:18px 0 0 18px;padding:0!important;background:#fff;color:#18212c;box-shadow:-12px 0 48px #0b20352c;white-space:normal;z-index:2147483646;scroll-padding-top:64px}
+  .amh-drawer:not([open]){display:none!important}
+  .amh-drawer[open]{display:block!important;animation:amh-enter .24s ease-out both}
+  .amh-drawer::backdrop{background:rgba(9,20,35,.52);animation:amh-fade .24s ease-out both}
+  @keyframes amh-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+  @keyframes amh-fade{from{opacity:0}to{opacity:1}}
+  .amh-drawer-inner{display:flex;flex-direction:column;min-height:100%;padding:0 18px max(20px,env(safe-area-inset-bottom))}
+  .amh-drawer-top{display:flex;align-items:center;justify-content:space-between;min-height:64px;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #e6ebf0;gap:12px}
+  header#header .amh-drawer-top .amh-logo{width:122px;max-width:122px;flex:0 0 122px}
+  header#header .amh-drawer-top .amh-logo img{max-width:122px}
+  .amh-drawer .amh-nav{display:block;flex:1;min-height:0;margin:12px 0 20px;padding:0;border:0;background:none;box-shadow:none;width:100%}
+  .amh-drawer .amh-link,.amh-drawer .amh-services>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid #e6ebf0;padding:12px 4px;line-height:1.35;color:#18212c!important;font-size:16px;font-weight:600;margin:0;text-decoration:none!important;cursor:pointer}
+  .amh-drawer .amh-services>summary{list-style:none;gap:8px}
+  .amh-drawer .amh-services>summary::-webkit-details-marker{display:none}
+  .amh-drawer .amh-services[open]>summary{color:#155bb5!important}
+  .amh-drawer .amh-services[open]>summary svg{transform:rotate(180deg)}
+  .amh-service-links{padding:4px 0 8px 12px;background:#f7f9fc;border-bottom:1px solid #e6ebf0}
+  .amh-drawer .amh-service-link{display:flex;align-items:center;min-height:42px;padding:9px 10px;line-height:1.4;font-size:14px;font-weight:500;text-decoration:none!important;color:#354253!important;border-radius:7px}
+  .amh-drawer .amh-service-link[aria-current=page]{background:#e6effd;color:#155bb5!important;font-weight:700}
+  .amh-drawer .amh-drawer-contact{padding:6px 0 0}
+  .amh-drawer-contact .amh-hours{font-size:12px;color:#667382;margin:0 0 4px;line-height:1.4}
+  .amh-drawer-contact .amh-drawer-phone{font-size:20px;font-weight:700;line-height:1.3;min-height:42px;display:flex;align-items:center;color:#18212c!important;text-decoration:none!important;margin:0}
+  .amh-drawer-socials{display:flex;gap:8px;margin:10px 0 18px;align-items:center}
+  .amh-drawer-socials .amh-social{width:42px;height:42px}
+  .amh-drawer-socials .amh-social img{width:40px;height:40px}
+  .amh-drawer .amh-callback{display:flex;justify-content:center;align-items:center;width:100%;min-height:46px;padding:12px 14px;margin:0;border-radius:999px!important;font-size:15px;font-weight:600;text-decoration:none!important;background:linear-gradient(180deg,#2b75cb,#104786)!important;color:#fff!important;box-shadow:0 6px 14px rgba(21,91,181,.22);text-align:center}
+  .amh-drawer .amh-address{margin:14px 0 0;font-size:12px;color:#667382;line-height:1.5}
+  /* Anchors clear the shorter sticky header. */
+  #clc,#portfolio,#reviews,#office{scroll-margin-top:68px}
+}
+@media(max-width:360px){
+  header#header .artson-mobile-header{padding-inline:9px;gap:4px}
+  header#header .amh-logo{max-width:82px;flex-basis:82px}
+  header#header .amh-logo img{max-width:82px}
+  header#header .amh-phone{font-size:11px;letter-spacing:-.3px;gap:3px}
+  header#header .amh-phone svg{display:none}
+  header#header .amh-socials{gap:3px}
+  header#header .amh-socials .amh-social{width:28px;height:32px}
+  header#header .amh-socials .amh-social img{width:26px;height:26px}
+  header#header .amh-menu-open{width:32px}
+}
+@media(prefers-reduced-motion:reduce){.amh-drawer[open],.amh-drawer::backdrop{animation:none!important}}
+@media(max-width:767px){
+  body > main{margin-top:0!important;padding-top:0!important}
+  .amh-drawer .amh-callback{max-width:none!important;width:100%!important;min-height:48px!important;padding:13px 16px!important;font-size:15px!important}
+  .amh-drawer .amh-drawer-contact{text-align:center;border-top:1px solid #e6ebf0;padding-top:18px!important}
+  .amh-drawer .amh-drawer-phone,.amh-drawer .amh-drawer-socials{justify-content:center}
+}
+@media(max-width:767px){html{scroll-padding-top:0!important}}

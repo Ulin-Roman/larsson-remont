@@ -1,0 +1,27 @@
+/* Mobile Artson calculator launcher: unobtrusive, safe-area-aware, preserves the estimator avatar. */
+@media (max-width: 767px) {
+  #artson-estimate-widget {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, calc(env(safe-area-inset-bottom) + 7px));
+    width: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+  #artson-estimate-widget .aew-launch {
+    min-height: 46px;
+    padding: 6px 10px 6px 6px;
+    gap: 7px;
+    border-radius: 999px;
+    box-shadow: 0 3px 18px rgba(20, 43, 72, .15);
+    pointer-events: auto;
+  }
+  #artson-estimate-widget .aew-launch-icon { width: 34px; height: 34px; }
+  #artson-estimate-widget .aew-launch-text { display: block; }
+  #artson-estimate-widget .aew-launch-text strong { font-size: 12px; white-space: nowrap; }
+  #artson-estimate-widget .aew-launch-text small { display: none; }
+  #artson-estimate-widget .aew-launch-chevron { font-size: 20px; margin-left: 0; }
+  #artson-estimate-widget .aew-panel { width: 100%; max-height: calc(100dvh - 28px - env(safe-area-inset-bottom)); pointer-events: auto; }
+  #back-to-top { bottom: max(72px, calc(env(safe-area-inset-bottom) + 66px)) !important; right: 14px !important; }
+  footer { padding-bottom: max(76px, calc(env(safe-area-inset-bottom) + 60px)); }
+}
