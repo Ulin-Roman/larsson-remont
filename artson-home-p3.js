@@ -720,7 +720,7 @@ function artsonInitServicePortfolio() {
   const status = section.querySelector('.artson-portfolio-status');
   if (!grid || !nav || !more || !status) return;
   const tabs = [...nav.querySelectorAll('[data-portfolio-service]')];
-  const pages = {"capital":"/larsson-remont/kapitalnyj-remont.html","design":"/larsson-remont/dizajnerskij-remont.html","materials":"/larsson-remont/remont-s-materialami.html","new-building":"/larsson-remont/remont-novostrojki.html","secondary":"/larsson-remont/remont-vtorichki.html","one-room":"/larsson-remont/remont-odnokomnatnoj-kvartiry.html","two-room":"/larsson-remont/remont-dvuhkomnatnoj-kvartiry.html","three-room":"/larsson-remont/remont-trehkomnatnoj-kvartiry.html"};
+  const pages = {"capital":"/larsson-remont/kapitalnyj-remont.html?v=photos-20261207-1","design":"/larsson-remont/dizajnerskij-remont.html?v=photos-20261207-1","materials":"/larsson-remont/remont-s-materialami.html?v=photos-20261207-1","new-building":"/larsson-remont/remont-novostrojki.html?v=photos-20261207-1","secondary":"/larsson-remont/remont-vtorichki.html?v=photos-20261207-1","one-room":"/larsson-remont/remont-odnokomnatnoj-kvartiry.html?v=photos-20261207-1","two-room":"/larsson-remont/remont-dvuhkomnatnoj-kvartiry.html?v=photos-20261207-1","three-room":"/larsson-remont/remont-trehkomnatnoj-kvartiry.html?v=photos-20261207-1"};
   const cache = new Map([['all', grid.innerHTML]]);
   let active = 'all', pending = '', generation = 0, controller = null;
 

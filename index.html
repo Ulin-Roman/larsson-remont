@@ -141,7 +141,7 @@
 </div>
 </div>
 <section class="artson-service-hero gtm_ekran1 gtm_block_ekran1" aria-labelledby="service-hero-title">
-<div class="artson-service-hero__media"><img src="/larsson-remont/artson-hero-home-process.webp" alt="Иллюстрация мастеров за отделочными и инженерными работами в квартире" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async"><span class="artson-service-hero__process-label">Визуализация процесса ремонта</span></div>
+<div class="artson-service-hero__media"><img src="/larsson-remont/artson-real-hero-home.webp" alt="Специалисты проверяют размеры стены на объекте" width="1680" height="1120" loading="eager" fetchpriority="high" decoding="async"></div>
 <div class="container"><div class="artson-service-hero__copy">
 <h1 id="service-hero-title">Ремонт квартир под ключ в Москве с материалами</h1>
 <p class="artson-service-hero__lead">Комплексный ремонт квартир в Москве: от подготовки и инженерных работ до чистовой отделки. Помогаем подобрать материалы, согласовать смету и выполнить работы по договору.</p>
@@ -565,82 +565,32 @@
 </div>
 </section>
 <section class="portfolio gtm_block_portfolio gtm_block_portfolio_hl" id="portfolio">
-<style id="artson-animation-only-css">
-  #portfolio .ae-process-preview{position:relative;overflow:hidden;display:block;isolation:isolate;width:100%;height:auto;max-height:none;flex:none;margin:0;border-radius:14px}
-  #portfolio .ae-process-preview .ae-process-slide{display:block;position:relative;width:100%;overflow:hidden}
-  #portfolio .ae-process-preview a[data-visual-frame]{position:relative;display:block;width:100%;aspect-ratio:3/2;background:#eef1f4;overflow:hidden;cursor:zoom-in;}
-  #portfolio .ae-process-preview a[data-visual-frame] img{display:block;width:100%;height:100%;object-fit:contain;border-radius:0!important;max-width:100%;max-height:none}
-  #portfolio .ae-gallery-frames[hidden]{display:none!important}
-  @media(max-width:767px){#portfolio .ae-process-preview{border-radius:10px}}
+<style id="artson-photo-only-css">
+#portfolio .ae-photo-carousel{width:100%;min-width:0;flex:none;margin:0 0 14px}
+#portfolio .ae-photo-main{position:relative;isolation:isolate;overflow:hidden;width:100%;border-radius:14px;background:#e6e8e9}
+#portfolio .ae-photo-open{position:relative;display:block;width:100%;aspect-ratio:3/2;overflow:hidden;cursor:zoom-in;touch-action:pan-y}
+#portfolio .ae-photo-open>img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0!important;margin:0}
+#portfolio .ae-photo-open>img[hidden],#portfolio .ae-photo-status[hidden],#portfolio .ae-photo-thumb[hidden],#portfolio .ae-photo-thumb>img[hidden],#portfolio .ae-gallery-frames[hidden]{display:none!important}
+#portfolio .ae-photo-status{position:absolute;inset:0;display:grid;place-items:center;color:#56616e;text-align:center;padding:20px;font-size:15px}
+#portfolio .ae-photo-count{position:absolute;bottom:12px;right:12px;z-index:2;background:#111a;color:white;border-radius:6px;font-size:12px;line-height:1;padding:6px 9px;pointer-events:none}
+#portfolio .ae-photo-prev,#portfolio .ae-photo-next{position:absolute;z-index:3;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0 0 3px;border:0;border-radius:50%;background:#5f666b99;color:#fff;font:400 32px/1 Arial,sans-serif;cursor:pointer}
+#portfolio .ae-photo-prev{left:14px}#portfolio .ae-photo-next{right:14px}
+#portfolio .ae-photo-thumbs{display:grid;grid-template-columns:20px repeat(4,minmax(0,1fr)) 20px;gap:8px;align-items:center;margin-top:14px}
+#portfolio .ae-photo-thumb{position:relative;min-width:0;width:100%;aspect-ratio:5/3;overflow:hidden;padding:0;margin:0;border:0;border-radius:11px;background:#dce1e5;cursor:pointer;opacity:.63;transition:opacity .15s}
+#portfolio .ae-photo-thumb[aria-current="true"]{opacity:1;outline:2px solid #155bb5;outline-offset:2px}
+#portfolio .ae-photo-thumb:hover{opacity:1}
+#portfolio .ae-photo-thumb>img{display:block;width:100%;height:100%;object-fit:cover;max-height:none;margin:0;border-radius:0!important}
+#portfolio .ae-photo-thumb .ae-stage-thumb{font-size:10px;line-height:1.15;bottom:4px;left:4px}
+#portfolio .ae-photo-thumbs>button[data-ae-action^="thumb-"]{font:400 25px/1 Arial,sans-serif;background:transparent;border:0;color:#68727a;padding:0;cursor:pointer}
+#portfolio .ae-photo-thumbs>button:disabled{opacity:.28;cursor:default}
+#portfolio .ae-photo-carousel :is(button,a):focus-visible{outline:2px solid #155bb5;outline-offset:2px}
+@media(max-width:767px){#portfolio .ae-photo-main{border-radius:10px}#portfolio .ae-photo-prev,#portfolio .ae-photo-next{width:36px;height:36px;font-size:27px}#portfolio .ae-photo-prev{left:8px}#portfolio .ae-photo-next{right:8px}#portfolio .ae-photo-thumbs{gap:5px;grid-template-columns:16px repeat(4,minmax(0,1fr)) 16px;margin-top:10px}#portfolio .ae-photo-thumb{border-radius:7px}#portfolio .ae-photo-thumb .ae-stage-thumb{font-size:9px;padding:2px 3px;bottom:3px;left:3px}#portfolio .ae-photo-count{bottom:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){#portfolio .ae-photo-thumb{transition:none}}
 </style>
 
-<style id="artson-process-animation-css">
-  #portfolio .ae-process-slide{position:relative}
-  #portfolio .ae-process-slide .ae-stage-badge{color:#155bb5}
-  #portfolio .ae-process-toggle{position:absolute;z-index:3;top:14px;right:14px;padding:7px 10px;border:0;border-radius:8px;background:rgba(255,255,255,.95);color:#155bb5;font-family:inherit;font-weight:600;font-size:13px;line-height:1.3;box-shadow:0 1px 7px #0002;cursor:pointer;text-align:center}
-  #portfolio .ae-process-slide:not(.swiper-slide-active) .ae-process-toggle{visibility:hidden}
-  #portfolio .ae-process-toggle:focus-visible,#ae-gallery .ae-gallery-motion:focus-visible{outline:2px solid #155bb5;outline-offset:2px}
-  #portfolio .ae-process-thumb .ae-stage-thumb{background:rgba(21,91,181,.94);font-weight:700}
-  #portfolio .ae-process-thumb::after{content:'▶';pointer-events:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#155bb5dc;color:white;font:12px/1 Arial}
-  #ae-gallery .ae-gallery-motion{border:1px solid #ffffff6b;border-radius:7px;background:#ffffff26;color:#fff;font-family:inherit;font-weight:600;font-size:13px;line-height:1.4;padding:7px 12px;margin:0 8px;cursor:pointer}
-  #ae-gallery .ae-gallery-motion[hidden]{display:none!important}
-  @media(max-width:767px){#portfolio .ae-process-toggle{top:8px;right:8px;padding:5px 9px;font-size:12px}}
-</style>
 
-<script id="artson-process-animation-js">
-(function(){
-  'use strict';
-  function init(){
-    var section=document.getElementById('portfolio');if(!section)return;
-    var reduced=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
-    var overrides=new Map(), visible=new WeakSet(), observed=new Set(), pending=false;
-    var observer=typeof IntersectionObserver==='function'?new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target)});schedule();
-    },{threshold:.1}):null;
-    function wantsPlay(id){return overrides.has(id)?overrides.get(id):!reduced.matches}
-    function onScreen(el){if(observer)return visible.has(el);var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth}
-    function refresh(){
-      pending=false;
-      var gallery=document.getElementById('ae-gallery');
-      var obscured=document.hidden||(gallery&&gallery.open)||document.documentElement.classList.contains('ae-gallery-open');
-      if(observer) observed.forEach(function(slider){if(!section.contains(slider)){observer.unobserve(slider);visible.delete(slider);observed.delete(slider)}});
-      section.querySelectorAll('.portfolio-slider-main').forEach(function(slider){
-        if(observer&&!observed.has(slider)){observed.add(slider);observer.observe(slider)}
-        var active=!obscured&&onScreen(slider);
-        slider.querySelectorAll('.ae-process-slide').forEach(function(slide){
-          var img=slide.querySelector('img[data-ae-process-src]'),btn=slide.querySelector('.ae-process-toggle'),link=slide.querySelector('a[data-visual-frame]');
-          if(!img||!btn||!link)return;
-          var play=wantsPlay(link.getAttribute('data-visual-frame'));
-          var isActive=active&&slide.classList.contains('swiper-slide-active')&&play;
-          var target=img.getAttribute(isActive?'data-ae-process-src':'data-ae-poster');
-          if(target&&img.getAttribute('src')!==target)img.setAttribute('src',target);
-          var label=play?'Пауза':'Воспроизвести';
-          if(btn.textContent!==label)btn.textContent=label;
-          if(btn.getAttribute('aria-label')!==label+' анимацию')btn.setAttribute('aria-label',label+' анимацию');
-        });
-      });
-    }
-    function schedule(){if(!pending){pending=true;requestAnimationFrame(refresh)}}
-    section.addEventListener('click',function(e){
-      var btn=e.target.closest('.ae-process-toggle');if(!btn)return;
-      e.preventDefault();e.stopPropagation();
-      var link=btn.closest('.ae-process-slide').querySelector('a[data-visual-frame]');
-      if(!link)return;
-      var id=link.getAttribute('data-visual-frame');overrides.set(id,!wantsPlay(id));schedule();
-    });
-    if(typeof MutationObserver==='function'){
-      new MutationObserver(function(records){if(records.some(function(r){return r.type==='attributes'||!r.target.closest||!r.target.closest('button.ae-process-toggle')}))schedule()}).observe(section,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-      new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-    }
-    document.addEventListener('visibilitychange',schedule);
-    window.addEventListener('resize',schedule,{passive:true});
-    if(!observer)window.addEventListener('scroll',schedule,{passive:true});
-    if(reduced.addEventListener)reduced.addEventListener('change',schedule);
-    schedule();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+
+
 <style id="artson-project-stages">#portfolio .portfolio-slider-main .swiper-slide a[data-visual-frame]{position:relative;display:block}#portfolio .ae-stage-badge{position:absolute;top:14px;left:14px;z-index:2;border-radius:8px;background:rgba(255,255,255,.94);color:#20262c;padding:7px 12px;font-size:13px;line-height:1.3;font-weight:600;box-shadow:0 1px 7px #0002;pointer-events:none}#portfolio .ae-stage-thumb{position:absolute;bottom:4px;left:4px;right:4px;width:max-content;max-width:calc(100% - 8px);font-size:10px;line-height:1.15;font-weight:600;padding:3px 5px;color:#fff;background:rgba(24,31,38,.8);border-radius:4px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#portfolio .portfolio-slider-thumbs .swiper-slide{position:relative}@media(max-width:767px){#portfolio .ae-stage-badge{top:8px;left:8px;padding:5px 9px;font-size:12px}}</style><style id="artson-single-project-cta">#portfolio .ae-visual-actions{justify-content:center;width:100%}#portfolio .ae-visual-actions .portfolio-btn{flex:0 1 320px;width:100%;max-width:320px;min-width:0;margin:0 auto;text-align:center;display:flex;align-items:center;justify-content:center;white-space:normal}#portfolio .ae-visual-label{font-size:12px;line-height:1.3;white-space:nowrap;color:#656565;font-weight:500}#portfolio .ae-visual-note{font-size:13px;color:#656565;margin:18px 0 0;text-align:center}</style>
 <style id="ae-gallery-fullscreen-css">
   #portfolio .ae-visual-price{font-size:clamp(13px,1.4vw,16px);font-weight:700;color:#155bb5;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -668,108 +618,106 @@
 <script id="ae-gallery-fullscreen-js">
 (function(){
   'use strict';
-  var dialog, image, counter, caption, error, previous, next, close, motion, playing=false;
-  var reducedMotion=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
-  var frames=[], selected=0, restoreFocus=null, pointerStart=null;
-
-  function closeGallery(){
-    if(dialog && dialog.open) dialog.close();
+  var section=document.querySelector('#portfolio');
+  if(!section||section.dataset.aePhotoBound)return;
+  section.dataset.aePhotoBound='true';
+  var cache=new Map(), states=new WeakMap(), dialog, image, counter, caption, status, close, previous, next;
+  var frames=[], selected=0, restoreFocus=null, request=0, gesture=null;
+  var required=[]; for(var r=1;r<=4;r++)['before','work','after'].forEach(function(s){required.push('r'+r+'-'+s)});
+  function loadBundle(url){
+    if(!/^\/larsson-remont\/photos-[\w-]+\.json$/.test(url))return Promise.reject(Error('Invalid photo bundle'));
+    if(cache.has(url)){var current=cache.get(url);cache.delete(url);cache.set(url,current);return current;}
+    var promise=fetch(url,{credentials:'same-origin'}).then(function(response){if(!response.ok)throw Error('Photo request failed');return response.json()}).then(function(data){
+      var media=data&&data.media;
+      if(!media||typeof media!=='object'||required.some(function(key){return !Object.prototype.hasOwnProperty.call(media,key)||typeof media[key]!=='string'||!/^data:image\/webp;base64,/.test(media[key])}))throw Error('Invalid photo samples');
+      return media;
+    }).catch(function(err){if(cache.get(url)===promise)cache.delete(url);throw err});
+    cache.set(url,promise);if(cache.size>8)cache.delete(cache.keys().next().value);
+    return promise;
   }
+  function media(item){return loadBundle(item.bundle).then(function(data){return data[item.key]})}
+  function links(card){return Array.from(card.querySelectorAll('.ae-gallery-frames a[data-visual-frame]')).map(function(a){return {bundle:a.getAttribute('data-ae-bundle'),key:a.getAttribute('data-ae-key'),source:a.getAttribute('data-ae-fallback')||'',caption:a.getAttribute('data-caption')||'',stage:a.getAttribute('data-stage')||'',short:a.getAttribute('data-short')||''}})}
+  function state(card){
+    if(!states.has(card))states.set(card,{items:links(card),index:0,start:0,revision:0,swipe:null,suppressUntil:0});
+    return states.get(card);
+  }
+  function showThumbs(card,s,load){
+    var carousel=card.querySelector('.ae-photo-carousel');
+    var slots=carousel.querySelectorAll('.ae-photo-thumb');
+    slots.forEach(function(button,n){
+      var index=s.start+n,item=s.items[index],thumb=button.querySelector('img'),label=button.querySelector('.ae-stage-thumb');
+      button.hidden=!item;
+      if(!item)return;
+      button.dataset.aeIndex=String(index);button.setAttribute('aria-label',item.caption);button.setAttribute('aria-current',String(index===s.index));
+      label.textContent=item.short;
+      if(item.source){thumb.hidden=false;thumb.src=item.source;}else{thumb.removeAttribute('src');thumb.hidden=true;}
+      if(load||cache.has(item.bundle))media(item).then(function(src){if(card.isConnected&&Number(button.dataset.aeIndex)===index){thumb.src=src;thumb.hidden=false}}).catch(function(){});
+    });
+    carousel.querySelector('[data-ae-action="thumb-prev"]').disabled=s.start===0;
+    carousel.querySelector('[data-ae-action="thumb-next"]').disabled=s.start+4>=s.items.length;
+  }
+  function selectCard(card,index){
+    var s=state(card); if(!s.items.length)return;
+    s.index=(index+s.items.length)%s.items.length;
+    if(s.index<s.start||s.index>=s.start+4)s.start=Math.min(Math.floor(s.index/4)*4,Math.max(0,s.items.length-4));
+    var revision=++s.revision, item=s.items[s.index], carousel=card.querySelector('.ae-photo-carousel'), opener=carousel.querySelector('.ae-photo-open'), photo=opener.querySelector('img'), label=opener.querySelector('.ae-stage-badge'), small=opener.querySelector('.ae-photo-status');
+    opener.dataset.aeIndex=String(s.index);opener.setAttribute('aria-label','Увеличить: '+item.caption);opener.href=item.source||item.bundle+'#'+item.key;
+    label.textContent=item.stage; photo.alt=item.caption;
+    small.hidden=!!item.source;small.textContent='Загрузка изображения…';
+    if(item.source){photo.src=item.source;photo.hidden=false}else{photo.removeAttribute('src');photo.hidden=true}
+    carousel.querySelector('.ae-photo-count').textContent=(s.index+1)+' / '+s.items.length;
+    showThumbs(card,s,true);
+    media(item).then(function(src){if(!card.isConnected||s.revision!==revision)return;photo.src=src;photo.hidden=false;small.hidden=true}).catch(function(){if(!card.isConnected||s.revision!==revision||item.source)return;small.textContent='Не удалось загрузить фото';small.hidden=false});
+  }
+  function galleryClose(){if(dialog&&dialog.open)dialog.close()}
   function createGallery(){
-    if(dialog) return true;
-    if(typeof HTMLDialogElement==='undefined' || typeof HTMLDialogElement.prototype.showModal!=='function') return false;
-    dialog=document.createElement('dialog');
-    dialog.id='ae-gallery';
-    dialog.setAttribute('aria-label','Просмотр фотографий проекта');
-    dialog.innerHTML='<div class="ae-gallery-top"><span class="ae-gallery-count" aria-live="polite"></span><button type="button" class="ae-gallery-motion" hidden aria-label="Пауза анимацию">Пауза</button><button type="button" class="ae-gallery-close" aria-label="Закрыть галерею">×</button></div><div class="ae-gallery-stage"><img class="ae-gallery-image" alt=""/><p class="ae-gallery-error" hidden>Не удалось загрузить изображение.</p><button type="button" class="ae-gallery-prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-gallery-next" aria-label="Следующее фото">›</button></div><p class="ae-gallery-caption"></p>';
-    document.body.appendChild(dialog);
-    image=dialog.querySelector('.ae-gallery-image');
-    counter=dialog.querySelector('.ae-gallery-count');
-    caption=dialog.querySelector('.ae-gallery-caption');
-    error=dialog.querySelector('.ae-gallery-error');
-    previous=dialog.querySelector('.ae-gallery-prev');
-    next=dialog.querySelector('.ae-gallery-next');
-    close=dialog.querySelector('.ae-gallery-close');
-    motion=dialog.querySelector('.ae-gallery-motion');
-    motion.addEventListener('click',function(){var item=frames[selected];if(item&&item.poster){playing=!playing;syncMedia(item);}});
-    previous.addEventListener('click',function(){show(selected-1)});
-    next.addEventListener('click',function(){show(selected+1)});
-    close.addEventListener('click',closeGallery);
-    dialog.addEventListener('keydown',function(e){
-      if(e.key==='ArrowLeft'){e.preventDefault();show(selected-1);}
-      else if(e.key==='ArrowRight'){e.preventDefault();show(selected+1);}
-      else if(e.key==='Escape'){e.preventDefault();closeGallery();}
-    });
-    dialog.addEventListener('close',function(){
-      document.documentElement.classList.remove('ae-gallery-open');
-      document.body.classList.remove('ae-gallery-open');
-      image.removeAttribute('src'); frames=[]; pointerStart=null;
-      if(restoreFocus && restoreFocus.isConnected && typeof restoreFocus.focus==='function') restoreFocus.focus({preventScroll:true});
-      restoreFocus=null;
-    });
-    image.addEventListener('error',function(){image.hidden=true;error.hidden=false});
-    image.addEventListener('load',function(){image.hidden=false;error.hidden=true});
-    var stage=dialog.querySelector('.ae-gallery-stage');
-    stage.addEventListener('pointerdown',function(e){
-      if(e.pointerType==='touch' && !e.target.closest('button')) pointerStart={x:e.clientX,y:e.clientY};
-    });
-    stage.addEventListener('pointerup',function(e){
-      if(pointerStart){var dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;pointerStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4) show(selected+(dx<0?1:-1));}
-    });
-    stage.addEventListener('pointercancel',function(){pointerStart=null});
+    if(dialog)return true;
+    if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return false;
+    dialog=document.createElement('dialog');dialog.id='ae-gallery';dialog.setAttribute('aria-label','Просмотр фотографий проекта');
+    dialog.innerHTML='<div class="ae-gallery-top"><span class="ae-gallery-count" aria-live="polite"></span><button type="button" class="ae-gallery-close" aria-label="Закрыть галерею">×</button></div><div class="ae-gallery-stage"><img class="ae-gallery-image" alt=""/><p class="ae-gallery-error" role="status" aria-live="polite" hidden>Загрузка изображения…</p><button type="button" class="ae-gallery-prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-gallery-next" aria-label="Следующее фото">›</button></div><p class="ae-gallery-caption"></p>';
+    document.body.appendChild(dialog);image=dialog.querySelector('.ae-gallery-image');counter=dialog.querySelector('.ae-gallery-count');caption=dialog.querySelector('.ae-gallery-caption');status=dialog.querySelector('.ae-gallery-error');close=dialog.querySelector('.ae-gallery-close');previous=dialog.querySelector('.ae-gallery-prev');next=dialog.querySelector('.ae-gallery-next');
+    previous.addEventListener('click',function(){show(selected-1)});next.addEventListener('click',function(){show(selected+1)});close.addEventListener('click',galleryClose);
+    dialog.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();show(selected-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(selected+1)}else if(e.key==='Escape'){e.preventDefault();galleryClose()}});
+    dialog.addEventListener('close',function(){request++;frames=[];gesture=null;image.removeAttribute('src');document.documentElement.classList.remove('ae-gallery-open');document.body.classList.remove('ae-gallery-open');if(restoreFocus&&restoreFocus.isConnected)restoreFocus.focus({preventScroll:true});restoreFocus=null});
+    var target=dialog.querySelector('.ae-gallery-stage');
+    target.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'&&!e.target.closest('button'))gesture={x:e.clientX,y:e.clientY}});
+    target.addEventListener('pointerup',function(e){if(gesture){var dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)show(selected+(dx<0?1:-1))}});
+    target.addEventListener('pointercancel',function(){gesture=null});
     return true;
   }
-
-  function syncMedia(item){
-    motion.hidden=!item.poster;
-    motion.textContent=playing?"Пауза":"Воспроизвести";
-    motion.setAttribute("aria-label",motion.textContent+" анимацию");
-    image.src=item.poster&&!playing?item.poster:item.src;
-  }
-
   function show(index){
-    if(!frames.length) return;
-    selected=(index+frames.length)%frames.length;
-    var item=frames[selected];
-    image.hidden=false;error.hidden=true;
-    image.alt=item.caption;
-    playing=!!item.poster&&!reducedMotion.matches;
-    syncMedia(item);
-    caption.textContent=item.caption;
-    counter.textContent=(selected+1)+' / '+frames.length;
-    previous.hidden=next.hidden=(frames.length<2);
+    if(!frames.length)return;selected=(index+frames.length)%frames.length;
+    var item=frames[selected],serial=++request;
+    image.alt=item.caption;caption.textContent=item.caption;counter.textContent=(selected+1)+' / '+frames.length;previous.hidden=next.hidden=frames.length<2;
+    if(item.source){image.src=item.source;image.hidden=false;status.hidden=true}else{image.removeAttribute('src');image.hidden=true;status.textContent='Загрузка изображения…';status.hidden=false}
+    media(item).then(function(src){if(serial!==request||frames[selected]!==item)return;image.src=src;image.hidden=false;status.hidden=true}).catch(function(){if(serial!==request||frames[selected]!==item||item.source)return;image.hidden=true;status.textContent='Не удалось загрузить изображение.';status.hidden=false});
   }
-
-  // Used only by the existing portfolio image links. Legacy non-portfolio galleries remain unchanged.
   window.artsonOpenVisualGallery=function(el){
-    var card=el.closest('.portfolio-item');
-    if(!card) return true;
-    var seen=new Set();
-    var links=Array.from(card.querySelectorAll('.ae-process-preview a[data-visual-frame], .ae-gallery-frames a[data-visual-frame], .portfolio-slider-main .swiper-slide:not(.swiper-slide-duplicate) a[data-visual-frame]'));
-    var items=links.map(function(link){return {src:link.getAttribute('href'),caption:link.getAttribute('data-caption')||'',poster:link.getAttribute('data-ae-poster')||''}}).filter(function(item){
-      if(!item.src||seen.has(item.src)) return false;
-      seen.add(item.src); return true;
-    });
-    if(!items.length) return true;
-    var index=Math.max(0,items.findIndex(function(item){return item.src===el.getAttribute('href')}));
-    // Preserve the existing fallback in older browsers without native dialogs.
-    if(!createGallery()){
-      if(window.jQuery&&jQuery.fancybox&&jQuery.fancybox.open){
-        jQuery.fancybox.open(items.map(function(item){return {src:item.poster&&reducedMotion.matches?item.poster:item.src,type:'image',opts:{caption:item.caption}}}),{loop:true,hash:false,backFocus:false},index);
-        return false;
-      }
-      return true;
-    }
-    if(dialog.open) return false;
-    restoreFocus=el; frames=items;
-    show(index);
-    dialog.showModal();
-    document.documentElement.classList.add('ae-gallery-open');
-    document.body.classList.add('ae-gallery-open');
-    close.focus({preventScroll:true});
-    return false;
+    var card=el.closest('.portfolio-item');if(!card||!card.querySelector('.ae-photo-carousel'))return true;
+    var s=state(card),index=Number(el.dataset.aeIndex);if(!Number.isInteger(index)||index<0||index>=s.items.length)index=s.index;
+    if(!createGallery())return true;
+    if(dialog.open)return false;
+    restoreFocus=el;frames=s.items;show(index);dialog.showModal();document.documentElement.classList.add('ae-gallery-open');document.body.classList.add('ae-gallery-open');close.focus({preventScroll:true});return false;
   };
+  section.addEventListener('click',function(e){
+    var card=e.target.closest('.portfolio-item');if(!card||!card.querySelector('.ae-photo-carousel'))return;
+    var s=state(card), control=e.target.closest('[data-ae-action]');
+    if(control){e.preventDefault();var action=control.dataset.aeAction;
+      if(action==='prev'||action==='next')selectCard(card,s.index+(action==='next'?1:-1));
+      else if(action==='thumb')selectCard(card,Number(control.dataset.aeIndex));
+      else if(action==='thumb-prev'||action==='thumb-next'){s.start=Math.max(0,Math.min(s.items.length-4,s.start+(action==='thumb-next'?4:-4)));showThumbs(card,s,true)}
+      else if(action==='open'){if(Date.now()<s.suppressUntil)return;if(window.artsonOpenVisualGallery(control)===true&&control.href)location.href=control.href}
+    }
+  });
+  section.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;var target=e.target.closest('.ae-photo-carousel');if(!target)return;
+    var card=target.closest('.portfolio-item'),s=state(card);e.preventDefault();selectCard(card,s.index+(e.key==='ArrowRight'?1:-1));
+  });
+  section.addEventListener('pointerdown',function(e){var target=e.target.closest('.ae-photo-open');if(!target||e.pointerType!=='touch')return;var card=target.closest('.portfolio-item');state(card).swipe={x:e.clientX,y:e.clientY}});
+  section.addEventListener('pointerup',function(e){var card=e.target.closest('.portfolio-item');if(!card||!card.querySelector('.ae-photo-carousel'))return;var s=state(card);if(!s.swipe)return;var dx=e.clientX-s.swipe.x,dy=e.clientY-s.swipe.y;s.swipe=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){s.suppressUntil=Date.now()+500;selectCard(card,s.index+(dx<0?1:-1))}});
+  section.addEventListener('pointercancel',function(e){var card=e.target.closest('.portfolio-item');if(card&&card.querySelector('.ae-photo-carousel'))state(card).swipe=null});
 })();
+
 </script>
 <div class="container">
 <div class="h2">Наши работы по ремонту квартир</div>
@@ -802,48 +750,42 @@
 <div class="btn_portfolio portfolio-container" id="home-portfolio-grid" role="tabpanel" aria-labelledby="project-tab-all">
 <div class="portfolio_item" data-room="1">
 <div class="portfolio__item portfolio-item portfolio-item-visual-six-home-a" data-swiper="visual-six-home-a">
-<div class="portfolio-slider-main ae-process-preview"><div class="ae-process-slide swiper-slide-active"><a data-visual-frame="visual-six-home-a" onclick="return artsonOpenVisualGallery(this)" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · Анимация этапов · ИИ-визуализация" data-ae-poster="/larsson-remont/stage-visual-six-home-a-work.webp" href="/larsson-remont/process-visual-six-home-a.webp" aria-label="Открыть анимацию и фотографии ремонта"><img alt="Процесс ремонта — анимация этапов, ИИ-визуализация проекта" loading="lazy" decoding="async" src="/larsson-remont/stage-visual-six-home-a-work.webp" data-ae-poster="/larsson-remont/stage-visual-six-home-a-work.webp" data-ae-process-src="/larsson-remont/process-visual-six-home-a.webp" width="720" height="480"/><span class="ae-stage-badge">Процесс ремонта</span></a><button type="button" class="ae-process-toggle" aria-label="Пауза анимации">Пауза</button></div></div>
-<div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-a" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · До ремонта · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-a-before.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · В процессе · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-a-work.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-a-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 2 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-a-2.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 3 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-a-3.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 4 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-a-4.webp" tabindex="-1"></a></div>
+<div class="ae-photo-carousel"><div class="ae-photo-main"><a class="ae-photo-open" data-ae-action="open" data-ae-index="0" href="/larsson-remont/six-home-a-1.webp" aria-label="Открыть фото в полном размере"><img alt="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · После ремонта · ИИ-визуализация" loading="lazy" decoding="async" src="/larsson-remont/six-home-a-1.webp" width="720" height="480"/><span class="ae-stage-badge">После ремонта</span><span class="ae-photo-status" hidden role="status" aria-live="polite"></span></a><span class="ae-photo-count">1 / 13</span><button type="button" class="ae-photo-prev" data-ae-action="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-photo-next" data-ae-action="next" aria-label="Следующее фото">›</button></div><div class="ae-photo-thumbs"><button type="button" data-ae-action="thumb-prev" aria-label="Предыдущие миниатюры" disabled>‹</button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="0" aria-current="true" aria-label="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-a-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="1" aria-current="false" aria-label="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · До ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-a-before.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">До</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="2" aria-current="false" aria-label="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · В процессе · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-a-work.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">В процессе</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="3" aria-current="false" aria-label="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-a-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" data-ae-action="thumb-next" aria-label="Следующие миниатюры">›</button></div></div><div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-a-1.webp" href="/larsson-remont/six-home-a-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r1-before" data-stage="До ремонта" data-short="До" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · До ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-a-before.webp" href="/larsson-remont/photos-visual-six-home-a.json#r1-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r1-work" data-stage="В процессе" data-short="В процессе" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · В процессе · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-a-work.webp" href="/larsson-remont/photos-visual-six-home-a.json#r1-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-a-1.webp" href="/larsson-remont/photos-visual-six-home-a.json#r1-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r2-before" data-stage="До ремонта" data-short="До" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 2 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-a.json#r2-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r2-work" data-stage="В процессе" data-short="В процессе" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 2 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-a.json#r2-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r2-after" data-stage="После ремонта" data-short="После" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 2 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-a-2.webp" href="/larsson-remont/photos-visual-six-home-a.json#r2-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r3-before" data-stage="До ремонта" data-short="До" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 3 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-a.json#r3-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r3-work" data-stage="В процессе" data-short="В процессе" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 3 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-a.json#r3-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r3-after" data-stage="После ремонта" data-short="После" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 3 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-a-3.webp" href="/larsson-remont/photos-visual-six-home-a.json#r3-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r4-before" data-stage="До ремонта" data-short="До" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 4 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-a.json#r4-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r4-work" data-stage="В процессе" data-short="В процессе" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 4 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-a.json#r4-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-a" data-ae-bundle="/larsson-remont/photos-visual-six-home-a.json" data-ae-key="r4-after" data-stage="После ремонта" data-short="После" data-caption="Светлая однокомнатная квартира в скандинавском стиле · Ракурс 4 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-a-4.webp" href="/larsson-remont/photos-visual-six-home-a.json#r4-after" tabindex="-1"></a></div>
 <div class="d-flex align-items-center flex-wrap justify-content-between gap-2"><ul class="portfolio-specification"><li style="display:flex"><span class="icon-pf icon-pf1"></span>1-ком.</li><li style="display:flex"><span class="icon-pf icon-pf2"></span>~34 м²</li></ul><span class="ae-visual-label ae-visual-price" aria-label="Ориентировочная стоимость 990 000 рублей">≈ 990 000 ₽</span></div>
 <p>Светлая однокомнатная квартира в скандинавском стиле</p>
 <div class="d-flex align-items-center gap-2 mt-auto ae-visual-actions"><button class="btn gtm_btn_portfolio portfolio-btn btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" type="button">Рассчитать мою</button></div>
 </div></div>
 <div class="portfolio_item" data-room="2">
 <div class="portfolio__item portfolio-item portfolio-item-visual-six-home-b" data-swiper="visual-six-home-b">
-<div class="portfolio-slider-main ae-process-preview"><div class="ae-process-slide swiper-slide-active"><a data-visual-frame="visual-six-home-b" onclick="return artsonOpenVisualGallery(this)" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · Анимация этапов · ИИ-визуализация" data-ae-poster="/larsson-remont/stage-visual-six-home-b-work.webp" href="/larsson-remont/process-visual-six-home-b.webp" aria-label="Открыть анимацию и фотографии ремонта"><img alt="Процесс ремонта — анимация этапов, ИИ-визуализация проекта" loading="lazy" decoding="async" src="/larsson-remont/stage-visual-six-home-b-work.webp" data-ae-poster="/larsson-remont/stage-visual-six-home-b-work.webp" data-ae-process-src="/larsson-remont/process-visual-six-home-b.webp" width="720" height="480"/><span class="ae-stage-badge">Процесс ремонта</span></a><button type="button" class="ae-process-toggle" aria-label="Пауза анимации">Пауза</button></div></div>
-<div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-b" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · До ремонта · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-b-before.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · В процессе · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-b-work.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-b-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 2 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-b-2.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 3 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-b-3.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 4 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-b-4.webp" tabindex="-1"></a></div>
+<div class="ae-photo-carousel"><div class="ae-photo-main"><a class="ae-photo-open" data-ae-action="open" data-ae-index="0" href="/larsson-remont/six-home-b-1.webp" aria-label="Открыть фото в полном размере"><img alt="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · После ремонта · ИИ-визуализация" loading="lazy" decoding="async" src="/larsson-remont/six-home-b-1.webp" width="720" height="480"/><span class="ae-stage-badge">После ремонта</span><span class="ae-photo-status" hidden role="status" aria-live="polite"></span></a><span class="ae-photo-count">1 / 13</span><button type="button" class="ae-photo-prev" data-ae-action="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-photo-next" data-ae-action="next" aria-label="Следующее фото">›</button></div><div class="ae-photo-thumbs"><button type="button" data-ae-action="thumb-prev" aria-label="Предыдущие миниатюры" disabled>‹</button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="0" aria-current="true" aria-label="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-b-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="1" aria-current="false" aria-label="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · До ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-b-before.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">До</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="2" aria-current="false" aria-label="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · В процессе · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-b-work.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">В процессе</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="3" aria-current="false" aria-label="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-b-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" data-ae-action="thumb-next" aria-label="Следующие миниатюры">›</button></div></div><div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-b-1.webp" href="/larsson-remont/six-home-b-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r1-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · До ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-b-before.webp" href="/larsson-remont/photos-visual-six-home-b.json#r1-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r1-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · В процессе · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-b-work.webp" href="/larsson-remont/photos-visual-six-home-b.json#r1-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-b-1.webp" href="/larsson-remont/photos-visual-six-home-b.json#r1-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r2-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 2 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-b.json#r2-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r2-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 2 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-b.json#r2-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r2-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 2 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-b-2.webp" href="/larsson-remont/photos-visual-six-home-b.json#r2-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r3-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 3 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-b.json#r3-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r3-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 3 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-b.json#r3-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r3-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 3 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-b-3.webp" href="/larsson-remont/photos-visual-six-home-b.json#r3-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r4-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 4 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-b.json#r4-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r4-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 4 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-b.json#r4-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-b" data-ae-bundle="/larsson-remont/photos-visual-six-home-b.json" data-ae-key="r4-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира с тёплым ретро-акцентом · Ракурс 4 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-b-4.webp" href="/larsson-remont/photos-visual-six-home-b.json#r4-after" tabindex="-1"></a></div>
 <div class="d-flex align-items-center flex-wrap justify-content-between gap-2"><ul class="portfolio-specification"><li style="display:flex"><span class="icon-pf icon-pf1"></span>2-ком.</li><li style="display:flex"><span class="icon-pf icon-pf2"></span>~52 м²</li></ul><span class="ae-visual-label ae-visual-price" aria-label="Ориентировочная стоимость 1 610 000 рублей">≈ 1 610 000 ₽</span></div>
 <p>Двухкомнатная квартира с тёплым ретро-акцентом</p>
 <div class="d-flex align-items-center gap-2 mt-auto ae-visual-actions"><button class="btn gtm_btn_portfolio portfolio-btn btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" type="button">Рассчитать мою</button></div>
 </div></div>
 <div class="portfolio_item" data-room="3">
 <div class="portfolio__item portfolio-item portfolio-item-visual-six-home-c" data-swiper="visual-six-home-c">
-<div class="portfolio-slider-main ae-process-preview"><div class="ae-process-slide swiper-slide-active"><a data-visual-frame="visual-six-home-c" onclick="return artsonOpenVisualGallery(this)" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · Анимация этапов · ИИ-визуализация" data-ae-poster="/larsson-remont/stage-visual-six-home-c-work.webp" href="/larsson-remont/process-visual-six-home-c.webp" aria-label="Открыть анимацию и фотографии ремонта"><img alt="Процесс ремонта — анимация этапов, ИИ-визуализация проекта" loading="lazy" decoding="async" src="/larsson-remont/stage-visual-six-home-c-work.webp" data-ae-poster="/larsson-remont/stage-visual-six-home-c-work.webp" data-ae-process-src="/larsson-remont/process-visual-six-home-c.webp" width="720" height="480"/><span class="ae-stage-badge">Процесс ремонта</span></a><button type="button" class="ae-process-toggle" aria-label="Пауза анимации">Пауза</button></div></div>
-<div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-c" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · До ремонта · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-c-before.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · В процессе · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-c-work.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-c-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 2 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-c-2.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 3 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-c-3.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 4 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-c-4.webp" tabindex="-1"></a></div>
+<div class="ae-photo-carousel"><div class="ae-photo-main"><a class="ae-photo-open" data-ae-action="open" data-ae-index="0" href="/larsson-remont/six-home-c-1.webp" aria-label="Открыть фото в полном размере"><img alt="Трёхкомнатная квартира в современной классике · Ракурс 1 · После ремонта · ИИ-визуализация" loading="lazy" decoding="async" src="/larsson-remont/six-home-c-1.webp" width="720" height="480"/><span class="ae-stage-badge">После ремонта</span><span class="ae-photo-status" hidden role="status" aria-live="polite"></span></a><span class="ae-photo-count">1 / 13</span><button type="button" class="ae-photo-prev" data-ae-action="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-photo-next" data-ae-action="next" aria-label="Следующее фото">›</button></div><div class="ae-photo-thumbs"><button type="button" data-ae-action="thumb-prev" aria-label="Предыдущие миниатюры" disabled>‹</button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="0" aria-current="true" aria-label="Трёхкомнатная квартира в современной классике · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-c-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="1" aria-current="false" aria-label="Трёхкомнатная квартира в современной классике · Ракурс 1 · До ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-c-before.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">До</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="2" aria-current="false" aria-label="Трёхкомнатная квартира в современной классике · Ракурс 1 · В процессе · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-c-work.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">В процессе</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="3" aria-current="false" aria-label="Трёхкомнатная квартира в современной классике · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-c-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" data-ae-action="thumb-next" aria-label="Следующие миниатюры">›</button></div></div><div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-c-1.webp" href="/larsson-remont/six-home-c-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r1-before" data-stage="До ремонта" data-short="До" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · До ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-c-before.webp" href="/larsson-remont/photos-visual-six-home-c.json#r1-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r1-work" data-stage="В процессе" data-short="В процессе" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · В процессе · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-c-work.webp" href="/larsson-remont/photos-visual-six-home-c.json#r1-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-c-1.webp" href="/larsson-remont/photos-visual-six-home-c.json#r1-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r2-before" data-stage="До ремонта" data-short="До" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 2 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-c.json#r2-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r2-work" data-stage="В процессе" data-short="В процессе" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 2 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-c.json#r2-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r2-after" data-stage="После ремонта" data-short="После" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 2 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-c-2.webp" href="/larsson-remont/photos-visual-six-home-c.json#r2-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r3-before" data-stage="До ремонта" data-short="До" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 3 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-c.json#r3-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r3-work" data-stage="В процессе" data-short="В процессе" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 3 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-c.json#r3-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r3-after" data-stage="После ремонта" data-short="После" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 3 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-c-3.webp" href="/larsson-remont/photos-visual-six-home-c.json#r3-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r4-before" data-stage="До ремонта" data-short="До" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 4 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-c.json#r4-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r4-work" data-stage="В процессе" data-short="В процессе" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 4 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-c.json#r4-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-c" data-ae-bundle="/larsson-remont/photos-visual-six-home-c.json" data-ae-key="r4-after" data-stage="После ремонта" data-short="После" data-caption="Трёхкомнатная квартира в современной классике · Ракурс 4 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-c-4.webp" href="/larsson-remont/photos-visual-six-home-c.json#r4-after" tabindex="-1"></a></div>
 <div class="d-flex align-items-center flex-wrap justify-content-between gap-2"><ul class="portfolio-specification"><li style="display:flex"><span class="icon-pf icon-pf1"></span>3-ком.</li><li style="display:flex"><span class="icon-pf icon-pf2"></span>~86 м²</li></ul><span class="ae-visual-label ae-visual-price" aria-label="Ориентировочная стоимость 3 010 000 рублей">≈ 3 010 000 ₽</span></div>
 <p>Трёхкомнатная квартира в современной классике</p>
 <div class="d-flex align-items-center gap-2 mt-auto ae-visual-actions"><button class="btn gtm_btn_portfolio portfolio-btn btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" type="button">Рассчитать мою</button></div>
 </div></div>
 <div class="portfolio_item" data-room="1">
 <div class="portfolio__item portfolio-item portfolio-item-visual-six-home-d" data-swiper="visual-six-home-d">
-<div class="portfolio-slider-main ae-process-preview"><div class="ae-process-slide swiper-slide-active"><a data-visual-frame="visual-six-home-d" onclick="return artsonOpenVisualGallery(this)" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · Анимация этапов · ИИ-визуализация" data-ae-poster="/larsson-remont/stage-visual-six-home-d-work.webp" href="/larsson-remont/process-visual-six-home-d.webp" aria-label="Открыть анимацию и фотографии ремонта"><img alt="Процесс ремонта — анимация этапов, ИИ-визуализация проекта" loading="lazy" decoding="async" src="/larsson-remont/stage-visual-six-home-d-work.webp" data-ae-poster="/larsson-remont/stage-visual-six-home-d-work.webp" data-ae-process-src="/larsson-remont/process-visual-six-home-d.webp" width="720" height="480"/><span class="ae-stage-badge">Процесс ремонта</span></a><button type="button" class="ae-process-toggle" aria-label="Пауза анимации">Пауза</button></div></div>
-<div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-d" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · До ремонта · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-d-before.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · В процессе · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-d-work.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-d-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 2 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-d-2.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 3 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-d-3.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 4 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-d-4.webp" tabindex="-1"></a></div>
+<div class="ae-photo-carousel"><div class="ae-photo-main"><a class="ae-photo-open" data-ae-action="open" data-ae-index="0" href="/larsson-remont/six-home-d-1.webp" aria-label="Открыть фото в полном размере"><img alt="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · После ремонта · ИИ-визуализация" loading="lazy" decoding="async" src="/larsson-remont/six-home-d-1.webp" width="720" height="480"/><span class="ae-stage-badge">После ремонта</span><span class="ae-photo-status" hidden role="status" aria-live="polite"></span></a><span class="ae-photo-count">1 / 13</span><button type="button" class="ae-photo-prev" data-ae-action="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-photo-next" data-ae-action="next" aria-label="Следующее фото">›</button></div><div class="ae-photo-thumbs"><button type="button" data-ae-action="thumb-prev" aria-label="Предыдущие миниатюры" disabled>‹</button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="0" aria-current="true" aria-label="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-d-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="1" aria-current="false" aria-label="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · До ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-d-before.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">До</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="2" aria-current="false" aria-label="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · В процессе · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-d-work.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">В процессе</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="3" aria-current="false" aria-label="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-d-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" data-ae-action="thumb-next" aria-label="Следующие миниатюры">›</button></div></div><div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-d-1.webp" href="/larsson-remont/six-home-d-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r1-before" data-stage="До ремонта" data-short="До" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · До ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-d-before.webp" href="/larsson-remont/photos-visual-six-home-d.json#r1-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r1-work" data-stage="В процессе" data-short="В процессе" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · В процессе · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-d-work.webp" href="/larsson-remont/photos-visual-six-home-d.json#r1-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-d-1.webp" href="/larsson-remont/photos-visual-six-home-d.json#r1-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r2-before" data-stage="До ремонта" data-short="До" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 2 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-d.json#r2-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r2-work" data-stage="В процессе" data-short="В процессе" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 2 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-d.json#r2-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r2-after" data-stage="После ремонта" data-short="После" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 2 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-d-2.webp" href="/larsson-remont/photos-visual-six-home-d.json#r2-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r3-before" data-stage="До ремонта" data-short="До" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 3 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-d.json#r3-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r3-work" data-stage="В процессе" data-short="В процессе" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 3 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-d.json#r3-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r3-after" data-stage="После ремонта" data-short="После" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 3 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-d-3.webp" href="/larsson-remont/photos-visual-six-home-d.json#r3-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r4-before" data-stage="До ремонта" data-short="До" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 4 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-d.json#r4-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r4-work" data-stage="В процессе" data-short="В процессе" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 4 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-d.json#r4-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-d" data-ae-bundle="/larsson-remont/photos-visual-six-home-d.json" data-ae-key="r4-after" data-stage="После ремонта" data-short="После" data-caption="Городская однокомнатная квартира в сине-серых тонах · Ракурс 4 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-d-4.webp" href="/larsson-remont/photos-visual-six-home-d.json#r4-after" tabindex="-1"></a></div>
 <div class="d-flex align-items-center flex-wrap justify-content-between gap-2"><ul class="portfolio-specification"><li style="display:flex"><span class="icon-pf icon-pf1"></span>1-ком.</li><li style="display:flex"><span class="icon-pf icon-pf2"></span>~43 м²</li></ul><span class="ae-visual-label ae-visual-price" aria-label="Ориентировочная стоимость 1 290 000 рублей">≈ 1 290 000 ₽</span></div>
 <p>Городская однокомнатная квартира в сине-серых тонах</p>
 <div class="d-flex align-items-center gap-2 mt-auto ae-visual-actions"><button class="btn gtm_btn_portfolio portfolio-btn btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" type="button">Рассчитать мою</button></div>
 </div></div>
 <div class="portfolio_item" data-room="2">
 <div class="portfolio__item portfolio-item portfolio-item-visual-six-home-e" data-swiper="visual-six-home-e">
-<div class="portfolio-slider-main ae-process-preview"><div class="ae-process-slide swiper-slide-active"><a data-visual-frame="visual-six-home-e" onclick="return artsonOpenVisualGallery(this)" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · Анимация этапов · ИИ-визуализация" data-ae-poster="/larsson-remont/stage-visual-six-home-e-work.webp" href="/larsson-remont/process-visual-six-home-e.webp" aria-label="Открыть анимацию и фотографии ремонта"><img alt="Процесс ремонта — анимация этапов, ИИ-визуализация проекта" loading="lazy" decoding="async" src="/larsson-remont/stage-visual-six-home-e-work.webp" data-ae-poster="/larsson-remont/stage-visual-six-home-e-work.webp" data-ae-process-src="/larsson-remont/process-visual-six-home-e.webp" width="720" height="480"/><span class="ae-stage-badge">Процесс ремонта</span></a><button type="button" class="ae-process-toggle" aria-label="Пауза анимации">Пауза</button></div></div>
-<div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-e" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · До ремонта · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-e-before.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · В процессе · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-e-work.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-e-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 2 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-e-2.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 3 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-e-3.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 4 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-e-4.webp" tabindex="-1"></a></div>
+<div class="ae-photo-carousel"><div class="ae-photo-main"><a class="ae-photo-open" data-ae-action="open" data-ae-index="0" href="/larsson-remont/six-home-e-1.webp" aria-label="Открыть фото в полном размере"><img alt="Двухкомнатная квартира в современном лофте · Ракурс 1 · После ремонта · ИИ-визуализация" loading="lazy" decoding="async" src="/larsson-remont/six-home-e-1.webp" width="720" height="480"/><span class="ae-stage-badge">После ремонта</span><span class="ae-photo-status" hidden role="status" aria-live="polite"></span></a><span class="ae-photo-count">1 / 13</span><button type="button" class="ae-photo-prev" data-ae-action="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-photo-next" data-ae-action="next" aria-label="Следующее фото">›</button></div><div class="ae-photo-thumbs"><button type="button" data-ae-action="thumb-prev" aria-label="Предыдущие миниатюры" disabled>‹</button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="0" aria-current="true" aria-label="Двухкомнатная квартира в современном лофте · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-e-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="1" aria-current="false" aria-label="Двухкомнатная квартира в современном лофте · Ракурс 1 · До ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-e-before.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">До</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="2" aria-current="false" aria-label="Двухкомнатная квартира в современном лофте · Ракурс 1 · В процессе · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-e-work.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">В процессе</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="3" aria-current="false" aria-label="Двухкомнатная квартира в современном лофте · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-e-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" data-ae-action="thumb-next" aria-label="Следующие миниатюры">›</button></div></div><div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-e-1.webp" href="/larsson-remont/six-home-e-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r1-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · До ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-e-before.webp" href="/larsson-remont/photos-visual-six-home-e.json#r1-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r1-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · В процессе · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-e-work.webp" href="/larsson-remont/photos-visual-six-home-e.json#r1-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-e-1.webp" href="/larsson-remont/photos-visual-six-home-e.json#r1-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r2-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 2 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-e.json#r2-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r2-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 2 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-e.json#r2-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r2-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 2 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-e-2.webp" href="/larsson-remont/photos-visual-six-home-e.json#r2-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r3-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 3 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-e.json#r3-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r3-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 3 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-e.json#r3-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r3-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 3 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-e-3.webp" href="/larsson-remont/photos-visual-six-home-e.json#r3-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r4-before" data-stage="До ремонта" data-short="До" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 4 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-e.json#r4-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r4-work" data-stage="В процессе" data-short="В процессе" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 4 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-e.json#r4-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-e" data-ae-bundle="/larsson-remont/photos-visual-six-home-e.json" data-ae-key="r4-after" data-stage="После ремонта" data-short="После" data-caption="Двухкомнатная квартира в современном лофте · Ракурс 4 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-e-4.webp" href="/larsson-remont/photos-visual-six-home-e.json#r4-after" tabindex="-1"></a></div>
 <div class="d-flex align-items-center flex-wrap justify-content-between gap-2"><ul class="portfolio-specification"><li style="display:flex"><span class="icon-pf icon-pf1"></span>2-ком.</li><li style="display:flex"><span class="icon-pf icon-pf2"></span>~65 м²</li></ul><span class="ae-visual-label ae-visual-price" aria-label="Ориентировочная стоимость 2 210 000 рублей">≈ 2 210 000 ₽</span></div>
 <p>Двухкомнатная квартира в современном лофте</p>
 <div class="d-flex align-items-center gap-2 mt-auto ae-visual-actions"><button class="btn gtm_btn_portfolio portfolio-btn btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" type="button">Рассчитать мою</button></div>
 </div></div>
 <div class="portfolio_item" data-room="3">
 <div class="portfolio__item portfolio-item portfolio-item-visual-six-home-f" data-swiper="visual-six-home-f">
-<div class="portfolio-slider-main ae-process-preview"><div class="ae-process-slide swiper-slide-active"><a data-visual-frame="visual-six-home-f" onclick="return artsonOpenVisualGallery(this)" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · Анимация этапов · ИИ-визуализация" data-ae-poster="/larsson-remont/stage-visual-six-home-f-work.webp" href="/larsson-remont/process-visual-six-home-f.webp" aria-label="Открыть анимацию и фотографии ремонта"><img alt="Процесс ремонта — анимация этапов, ИИ-визуализация проекта" loading="lazy" decoding="async" src="/larsson-remont/stage-visual-six-home-f-work.webp" data-ae-poster="/larsson-remont/stage-visual-six-home-f-work.webp" data-ae-process-src="/larsson-remont/process-visual-six-home-f.webp" width="720" height="480"/><span class="ae-stage-badge">Процесс ремонта</span></a><button type="button" class="ae-process-toggle" aria-label="Пауза анимации">Пауза</button></div></div>
-<div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-f" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · До ремонта · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-f-before.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · В процессе · ИИ-визуализация" href="/larsson-remont/stage-visual-six-home-f-work.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-f-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 2 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-f-2.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 3 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-f-3.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 4 · После ремонта · ИИ-визуализация" href="/larsson-remont/six-home-f-4.webp" tabindex="-1"></a></div>
+<div class="ae-photo-carousel"><div class="ae-photo-main"><a class="ae-photo-open" data-ae-action="open" data-ae-index="0" href="/larsson-remont/six-home-f-1.webp" aria-label="Открыть фото в полном размере"><img alt="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · После ремонта · ИИ-визуализация" loading="lazy" decoding="async" src="/larsson-remont/six-home-f-1.webp" width="720" height="480"/><span class="ae-stage-badge">После ремонта</span><span class="ae-photo-status" hidden role="status" aria-live="polite"></span></a><span class="ae-photo-count">1 / 13</span><button type="button" class="ae-photo-prev" data-ae-action="prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ae-photo-next" data-ae-action="next" aria-label="Следующее фото">›</button></div><div class="ae-photo-thumbs"><button type="button" data-ae-action="thumb-prev" aria-label="Предыдущие миниатюры" disabled>‹</button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="0" aria-current="true" aria-label="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-f-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="1" aria-current="false" aria-label="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · До ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-f-before.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">До</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="2" aria-current="false" aria-label="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · В процессе · ИИ-визуализация"><img alt="" src="/larsson-remont/stage-visual-six-home-f-work.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">В процессе</span></button><button type="button" class="ae-photo-thumb" data-ae-action="thumb" data-ae-index="3" aria-current="false" aria-label="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · После ремонта · ИИ-визуализация"><img alt="" src="/larsson-remont/six-home-f-1.webp" loading="lazy" decoding="async"/><span class="ae-stage-thumb">После</span></button><button type="button" data-ae-action="thumb-next" aria-label="Следующие миниатюры">›</button></div></div><div class="ae-gallery-frames" hidden aria-hidden="true"><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-f-1.webp" href="/larsson-remont/six-home-f-1.webp" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r1-before" data-stage="До ремонта" data-short="До" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · До ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-f-before.webp" href="/larsson-remont/photos-visual-six-home-f.json#r1-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r1-work" data-stage="В процессе" data-short="В процессе" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · В процессе · ИИ-визуализация" data-ae-fallback="/larsson-remont/stage-visual-six-home-f-work.webp" href="/larsson-remont/photos-visual-six-home-f.json#r1-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r1-after" data-stage="После ремонта" data-short="После" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 1 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-f-1.webp" href="/larsson-remont/photos-visual-six-home-f.json#r1-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r2-before" data-stage="До ремонта" data-short="До" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 2 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-f.json#r2-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r2-work" data-stage="В процессе" data-short="В процессе" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 2 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-f.json#r2-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r2-after" data-stage="После ремонта" data-short="После" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 2 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-f-2.webp" href="/larsson-remont/photos-visual-six-home-f.json#r2-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r3-before" data-stage="До ремонта" data-short="До" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 3 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-f.json#r3-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r3-work" data-stage="В процессе" data-short="В процессе" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 3 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-f.json#r3-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r3-after" data-stage="После ремонта" data-short="После" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 3 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-f-3.webp" href="/larsson-remont/photos-visual-six-home-f.json#r3-after" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r4-before" data-stage="До ремонта" data-short="До" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 4 · До ремонта · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-f.json#r4-before" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r4-work" data-stage="В процессе" data-short="В процессе" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 4 · В процессе · ИИ-визуализация" href="/larsson-remont/photos-visual-six-home-f.json#r4-work" tabindex="-1"></a><a data-visual-frame="visual-six-home-f" data-ae-bundle="/larsson-remont/photos-visual-six-home-f.json" data-ae-key="r4-after" data-stage="После ремонта" data-short="После" data-caption="Семейная трёхкомнатная квартира в стиле джапанди · Ракурс 4 · После ремонта · ИИ-визуализация" data-ae-fallback="/larsson-remont/six-home-f-4.webp" href="/larsson-remont/photos-visual-six-home-f.json#r4-after" tabindex="-1"></a></div>
 <div class="d-flex align-items-center flex-wrap justify-content-between gap-2"><ul class="portfolio-specification"><li style="display:flex"><span class="icon-pf icon-pf1"></span>3-ком.</li><li style="display:flex"><span class="icon-pf icon-pf2"></span>~97 м²</li></ul><span class="ae-visual-label ae-visual-price" aria-label="Ориентировочная стоимость 3 400 000 рублей">≈ 3 400 000 ₽</span></div>
 <p>Семейная трёхкомнатная квартира в стиле джапанди</p>
 <div class="d-flex align-items-center gap-2 mt-auto ae-visual-actions"><button class="btn gtm_btn_portfolio portfolio-btn btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" type="button">Рассчитать мою</button></div>
@@ -852,146 +794,6 @@
 <button class="btn-grey btn-more js-portfolio-btn" type="button" aria-expanded="false" aria-controls="home-portfolio-grid">Смотреть все проекты</button>
 </div>
 <p class="ae-visual-note">ИИ-визуализации интерьеров и этапов ремонта: до ремонта, в процессе и после. Изображения не являются фотографиями выполненных работ. Площадь и ориентировочная стоимость работ с материалами указаны для примера и не являются сметой.</p></div>
-</section>
-
-
-
-<section class="rates gtm_block_tceny" id="rates">
-<div class="container">
-<div class="h2">Наши услуги по ремонту квартир</div><div class="service-list-links"><a href="/larsson-remont/kapitalnyj-remont.html">Капитальный ремонт квартир</a><a href="/larsson-remont/dizajnerskij-remont.html">Дизайнерский ремонт квартир</a><a href="/larsson-remont/remont-s-materialami.html">Ремонт с материалами</a><a href="/larsson-remont/remont-novostrojki.html">Ремонт в новостройке</a><a href="/larsson-remont/remont-vtorichki.html">Ремонт вторичной квартиры</a><a href="/larsson-remont/remont-odnokomnatnoj-kvartiry.html">Ремонт однокомнатной квартиры</a><a href="/larsson-remont/remont-dvuhkomnatnoj-kvartiry.html">Ремонт двухкомнатной квартиры</a><a href="/larsson-remont/remont-trehkomnatnoj-kvartiry.html">Ремонт трёхкомнатной квартиры</a></div>
-<div class="rates_slider">
-<div class="rate_item">
-<div class="header">
-<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/rates/rate_1.webp"/>
-<div>
-<h3>Капитальный ремонт</h3>
-<p>от 23 дней</p>
-</div>
-</div>
-<div class="rate_item_text">
-<p>Выровняем все поверхности по маякам, заменим электрику и сантехнику, проведем монтаж потолка.</p>
-<p><b>Основные работы:</b></p>
-<ul class="list_3">
-<li>Полный демонтаж отделки, электрики и сантехники</li>
-<li>Выравнивание поверхностей</li>
-<li>Грунтовка поверхностей</li>
-<li>Укладка напольного покрытия</li>
-<li>Отделка стен и потолка</li>
-<li>Монтаж розеток и выключателей</li>
-<li>Покраска радиаторов и труб</li>
-</ul>
-<div class="js-open">Полный список работ</div>
-</div>
-<div class="btn_container">
-<a class="btn gtm_btn_tceny btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" href="javascript:void(0);">Рассчитать стоимость 1м² по шагам</a>
-<a data-fancybox="" data-src="#call_rate_list_2" href="javascript:void(0);">Список работ и материалов</a>
-</div>
-</div>
-<div class="rate_item">
-<div class="header">
-<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/rates/rate_2.webp"/>
-<div>
-<h3>Ремонт под ключ</h3>
-<p>от 29 дней</p>
-</div>
-</div>
-<div class="rate_item_text">
-<p>Выровняем поверхности, заменим электрику и сантехнику, спроектируем кухню и материалы.</p>
-<p><b>Основные работы:</b></p>
-<ul class="list_3">
-<li>Полный демонтаж отделки, электрики и сантехники</li>
-<li>Выравнивание поверхностей</li>
-<li>Грунтовка поверхностей</li>
-<li>Проектирование кухонного гарнитура</li>
-<li>Подбор мебели </li>
-<li>Подбор материалов</li>
-<li>Укладка напольного покрытия</li>
-<li>Отделка стен и потолка</li>
-<li>Монтаж розеток и выключателей</li>
-<li>Покраска радиаторов и труб</li>
-</ul>
-<div class="js-open">Полный список работ</div>
-</div>
-<div class="btn_container">
-<a class="btn gtm_btn_tceny btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" href="javascript:void(0);">Рассчитать стоимость 1м² по шагам</a>
-<a data-fancybox="" data-src="#call_rate_list_3" href="javascript:void(0);">Список работ и материалов</a>
-</div>
-</div>
-<div class="rate_item">
-<div class="header">
-<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/rates/rate_3.webp"/>
-<div>
-<h3>Дизайнерский ремонт</h3>
-<p>от 40 дней</p>
-</div>
-</div>
-<div class="rate_item_text">
-<p>Сделаем дизайн-проект под ремонт вашей квартиры. Работаем только с натуральными материалами.</p>
-<p><b>Основные работы:</b></p>
-<ul class="list_3">
-<li>Разработка дизайн-проекта (чертежи или 3D-визуализацию)</li>
-<li>Разработка технического проекта квартиры</li>
-<li>Демонтаж отделки, электрики и сантехники</li>
-<li>Выравнивание поверхностей</li>
-<li>Стяжка пола</li>
-<li>Штробление стен</li>
-<li>Грунтовка поверхностей</li>
-<li>Проектирование кухонного гарнитура</li>
-<li>Подбор мебели </li>
-<li>Подбор материалов</li>
-<li>Укладка напольного покрытия</li>
-<li>Отделка стен и потолка</li>
-<li>Монтаж розеток и выключателей</li>
-<li>Покраска радиаторов и труб</li>
-</ul>
-<div class="js-open">Полный список работ</div>
-</div>
-<div class="btn_container">
-<a class="btn gtm_btn_tceny btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" href="javascript:void(0);">Рассчитать стоимость 1м² по шагам</a>
-<a data-fancybox="" data-src="#call_rate_list_4" href="javascript:void(0);">Список работ и материалов</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="gtm_block_servisy" id="services">
-<div class="container">
-<div class="h2">Наши сервисы по ремонту квартир</div>
-<div class="service_slider">
-<div class="service_item swiper-slide">
-<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_1.avif"/>
-<div class="service_item_text">
-<div class="service_item-title">Склад черновых материалов</div>
-<p>Подберем материалы под ремонт квартиры по ценам Леруа. Организуем хранение на складе, доставим в нужное время и место.</p>
-</div>
-<a class="service_link btn_forma_click gtm_btn_smeta" data-fancybox="" data-src="#call_service_1" href="javascript:void(0);">Рассчитать смету с материалом</a>
-</div>
-<div class="service_item swiper-slide">
-<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_2.webp"/>
-<div class="service_item_text">
-<div class="service_item-title">Шоурум чистовых материалов</div>
-<p>Подберем чистовые материалы под ваш ремонт и согласно дизайн-проекту. В наличии более 100 видов плитки, 150+ производителей обоев и краски.</p>
-</div>
-<a class="service_link btn_forma_click gtm_btn_materialy" data-fancybox="" data-src="#call_service_2" href="javascript:void(0);">Записаться в шоурум на подбор материалов</a>
-</div>
-<div class="service_item swiper-slide">
-<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_3.webp"/>
-<div class="service_item_text">
-<div class="service_item-title">Проработать концепцию ремонта</div>
-<p>За 1.5 часа получите 100% понимание по ремонту. Приезжайте в шоурум на м. Римская, поговорите с инженерами, дизайнером и комплектатором.</p>
-</div>
-<a class="service_link btn_forma_click gtm_btn_materialy" data-fancybox="" data-src="#call_service_4" href="javascript:void(0);">Проработать концепцию ремонта</a>
-</div>
-<div class="service_item swiper-slide">
-<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_4.webp"/>
-<div class="service_item_text">
-<div class="service_item-title">Консультация дизайнера</div>
-<p>Проконсультируйтесь с дизайнером в шоуруме или на объекте. 1.5 часа и у вас будет полное понимание по дизайну и ремонту квартиры! Эскиз планировки, смета на работы и материалы.</p>
-</div>
-<a class="service_link btn_forma_click gtm_btn_diz_konsultacia" data-fancybox="" data-src="#call_service_3" href="javascript:void(0);">Рассчитать с дизайн-проектом</a>
-</div>
-</div>
-</div>
 </section>
 <section class="clc gtm_form_calculator2 gtm_block_calc2" id="clc">
 <div class="container">
@@ -1222,6 +1024,148 @@
 </div>
 </div>
 </section>
+
+
+
+
+<section class="rates gtm_block_tceny" id="rates">
+<div class="container">
+<div class="h2">Наши услуги по ремонту квартир</div><div class="service-list-links"><a href="/larsson-remont/kapitalnyj-remont.html">Капитальный ремонт квартир</a><a href="/larsson-remont/dizajnerskij-remont.html">Дизайнерский ремонт квартир</a><a href="/larsson-remont/remont-s-materialami.html">Ремонт с материалами</a><a href="/larsson-remont/remont-novostrojki.html">Ремонт в новостройке</a><a href="/larsson-remont/remont-vtorichki.html">Ремонт вторичной квартиры</a><a href="/larsson-remont/remont-odnokomnatnoj-kvartiry.html">Ремонт однокомнатной квартиры</a><a href="/larsson-remont/remont-dvuhkomnatnoj-kvartiry.html">Ремонт двухкомнатной квартиры</a><a href="/larsson-remont/remont-trehkomnatnoj-kvartiry.html">Ремонт трёхкомнатной квартиры</a></div>
+<div class="rates_slider">
+<div class="rate_item">
+<div class="header">
+<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/rates/rate_1.webp"/>
+<div>
+<h3>Капитальный ремонт</h3>
+<p>от 23 дней</p>
+</div>
+</div>
+<div class="rate_item_text">
+<p>Выровняем все поверхности по маякам, заменим электрику и сантехнику, проведем монтаж потолка.</p>
+<p><b>Основные работы:</b></p>
+<ul class="list_3">
+<li>Полный демонтаж отделки, электрики и сантехники</li>
+<li>Выравнивание поверхностей</li>
+<li>Грунтовка поверхностей</li>
+<li>Укладка напольного покрытия</li>
+<li>Отделка стен и потолка</li>
+<li>Монтаж розеток и выключателей</li>
+<li>Покраска радиаторов и труб</li>
+</ul>
+<div class="js-open">Полный список работ</div>
+</div>
+<div class="btn_container">
+<a class="btn gtm_btn_tceny btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" href="javascript:void(0);">Рассчитать стоимость 1м² по шагам</a>
+<a data-fancybox="" data-src="#call_rate_list_2" href="javascript:void(0);">Список работ и материалов</a>
+</div>
+</div>
+<div class="rate_item">
+<div class="header">
+<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/rates/rate_2.webp"/>
+<div>
+<h3>Ремонт под ключ</h3>
+<p>от 29 дней</p>
+</div>
+</div>
+<div class="rate_item_text">
+<p>Выровняем поверхности, заменим электрику и сантехнику, спроектируем кухню и материалы.</p>
+<p><b>Основные работы:</b></p>
+<ul class="list_3">
+<li>Полный демонтаж отделки, электрики и сантехники</li>
+<li>Выравнивание поверхностей</li>
+<li>Грунтовка поверхностей</li>
+<li>Проектирование кухонного гарнитура</li>
+<li>Подбор мебели </li>
+<li>Подбор материалов</li>
+<li>Укладка напольного покрытия</li>
+<li>Отделка стен и потолка</li>
+<li>Монтаж розеток и выключателей</li>
+<li>Покраска радиаторов и труб</li>
+</ul>
+<div class="js-open">Полный список работ</div>
+</div>
+<div class="btn_container">
+<a class="btn gtm_btn_tceny btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" href="javascript:void(0);">Рассчитать стоимость 1м² по шагам</a>
+<a data-fancybox="" data-src="#call_rate_list_3" href="javascript:void(0);">Список работ и материалов</a>
+</div>
+</div>
+<div class="rate_item">
+<div class="header">
+<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/rates/rate_3.webp"/>
+<div>
+<h3>Дизайнерский ремонт</h3>
+<p>от 40 дней</p>
+</div>
+</div>
+<div class="rate_item_text">
+<p>Сделаем дизайн-проект под ремонт вашей квартиры. Работаем только с натуральными материалами.</p>
+<p><b>Основные работы:</b></p>
+<ul class="list_3">
+<li>Разработка дизайн-проекта (чертежи или 3D-визуализацию)</li>
+<li>Разработка технического проекта квартиры</li>
+<li>Демонтаж отделки, электрики и сантехники</li>
+<li>Выравнивание поверхностей</li>
+<li>Стяжка пола</li>
+<li>Штробление стен</li>
+<li>Грунтовка поверхностей</li>
+<li>Проектирование кухонного гарнитура</li>
+<li>Подбор мебели </li>
+<li>Подбор материалов</li>
+<li>Укладка напольного покрытия</li>
+<li>Отделка стен и потолка</li>
+<li>Монтаж розеток и выключателей</li>
+<li>Покраска радиаторов и труб</li>
+</ul>
+<div class="js-open">Полный список работ</div>
+</div>
+<div class="btn_container">
+<a class="btn gtm_btn_tceny btn_forma_click" data-bs-target="#quiz-modal" data-bs-toggle="modal" href="javascript:void(0);">Рассчитать стоимость 1м² по шагам</a>
+<a data-fancybox="" data-src="#call_rate_list_4" href="javascript:void(0);">Список работ и материалов</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="gtm_block_servisy" id="services">
+<div class="container">
+<div class="h2">Наши сервисы по ремонту квартир</div>
+<div class="service_slider">
+<div class="service_item swiper-slide">
+<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_1.avif"/>
+<div class="service_item_text">
+<div class="service_item-title">Склад черновых материалов</div>
+<p>Подберем материалы под ремонт квартиры по ценам Леруа. Организуем хранение на складе, доставим в нужное время и место.</p>
+</div>
+<a class="service_link btn_forma_click gtm_btn_smeta" data-fancybox="" data-src="#call_service_1" href="javascript:void(0);">Рассчитать смету с материалом</a>
+</div>
+<div class="service_item swiper-slide">
+<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_2.webp"/>
+<div class="service_item_text">
+<div class="service_item-title">Шоурум чистовых материалов</div>
+<p>Подберем чистовые материалы под ваш ремонт и согласно дизайн-проекту. В наличии более 100 видов плитки, 150+ производителей обоев и краски.</p>
+</div>
+<a class="service_link btn_forma_click gtm_btn_materialy" data-fancybox="" data-src="#call_service_2" href="javascript:void(0);">Записаться в шоурум на подбор материалов</a>
+</div>
+<div class="service_item swiper-slide">
+<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_3.webp"/>
+<div class="service_item_text">
+<div class="service_item-title">Проработать концепцию ремонта</div>
+<p>За 1.5 часа получите 100% понимание по ремонту. Приезжайте в шоурум на м. Римская, поговорите с инженерами, дизайнером и комплектатором.</p>
+</div>
+<a class="service_link btn_forma_click gtm_btn_materialy" data-fancybox="" data-src="#call_service_4" href="javascript:void(0);">Проработать концепцию ремонта</a>
+</div>
+<div class="service_item swiper-slide">
+<img alt="" class="swiper-lazy" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" srcset="/larsson-remont/larsson-original/ver_3.1/upload2/services/service_4.webp"/>
+<div class="service_item_text">
+<div class="service_item-title">Консультация дизайнера</div>
+<p>Проконсультируйтесь с дизайнером в шоуруме или на объекте. 1.5 часа и у вас будет полное понимание по дизайну и ремонту квартиры! Эскиз планировки, смета на работы и материалы.</p>
+</div>
+<a class="service_link btn_forma_click gtm_btn_diz_konsultacia" data-fancybox="" data-src="#call_service_3" href="javascript:void(0);">Рассчитать с дизайн-проектом</a>
+</div>
+</div>
+</div>
+</section>
+
 <section class="gtm_block_kak_rabotaem" id="how_to_work">
 <div class="container">
 <div class="h2">Как мы работаем</div>
@@ -3400,20 +3344,7 @@
 </div>
 </div>
 <script>
-    $(document).ready(function() {
-        setTimeout(function() {
-          $.fancybox.open({
-            src: '#magnet-popup',
-            type: 'inline'
-          });
-          ym(109723732, 'reachGoal', 'tg_okno');
-
-          let date = new Date();
-          date.setDate(date.getDate() + 7);
-          date = date.toUTCString();
-          document.cookie = "kos_visited=1;expires=" + date;
-        }, 35000); // 35 секунд
-    });
+    
 
     document.addEventListener('DOMContentLoaded', function() {
       const input = document.querySelector('input[data-tel-nik]');
@@ -5889,7 +5820,7 @@
 </symbol>
 </svg> <script src="/larsson-remont/larsson-original/ver_3.1/js/vendors.min.js"></script>
 <script src="/larsson-remont/larsson-original/ver_3.1/js/phoneinput.js"></script>
-<script src="/larsson-remont/artson-home-p3.js?v=20261207-2"></script>
+<script src="/larsson-remont/artson-home-p3.js?v=20261207-3"></script>
 <script defer="" src="/larsson-remont/larsson-original/verification/verify-phone.js"></script>
 <style>
     .form-code-row {
