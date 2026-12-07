@@ -45,21 +45,33 @@
     const result = card.querySelector('.ahc-result');
     const area = initial?.querySelector('input[type="number"][name="area"]');
     const range = initial?.querySelector('input[type="range"][data-area-range]');
-    const name = contact?.querySelector('input[name="name"]');
-    const phone = contact?.querySelector('input[name="phone"]');
+    const name = contact?.querySelector('#ahc-name');
+    const phone = contact?.querySelector('#ahc-phone');
     const price = result?.querySelector('[data-ahc-price]');
     const summary = result?.querySelector('[data-ahc-summary]');
     const status = result?.querySelector('[data-ahc-status]');
-    if (!initial || !contact || !result || !area || !range || !name || !phone || !price || !summary || !status) return;
+    const nextButton = initial?.querySelector('[data-ahc-next]');
+    const calculateButton = contact?.querySelector('[data-ahc-calculate]');
+    if (!initial || !contact || !result || !area || !range || !name || !phone || !price || !summary || !status || !nextButton || !calculateButton) return;
     card.dataset.ahcReady = 'true';
 
     let params = null;
     let details = [];
-    // Validate locally and intercept both submissions, with no requests or storage.
-    initial.noValidate = true;
-    contact.noValidate = true;
+    // Do not use native forms or submit handlers: legacy code submits all forms.
+    // These controls only handle direct clicks and local keyboard interaction.
     name.required = true;
     phone.required = true;
+    const defaults = [...initial.querySelectorAll('input,select')].map(control => ({
+      control, value: control.value, checked: control.checked
+    }));
+
+    function reportControls(region) {
+      for (const control of region.querySelectorAll('input,select')) {
+        if (control.disabled || control.type === 'hidden' || control.type === 'range') continue;
+        if (!control.reportValidity()) return false;
+      }
+      return true;
+    }
 
     function clearContacts() {
       name.value = '';
@@ -136,15 +148,17 @@
       return [low, high].map(rate => Math.round(rate * factor * squareMeters / 10000) * 10000);
     }
 
-    initial.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!initial.reportValidity() || !Number.isFinite(Number(area.value)) || Number(area.value) <= 0) return;
+    function next(event) {
+      event?.preventDefault();
+      if (!reportControls(initial) || !Number.isFinite(Number(area.value)) || Number(area.value) <= 0) return;
       const { values, rows } = collect();
       params = values;
       details = rows;
       clearContacts();
       show(contact);
-    });
+    }
+    nextButton.addEventListener('click', next);
+    area.addEventListener('keydown', event => { if (event.key === 'Enter') next(event); });
 
     function validateContact(input, validateEmpty = false) {
       const pass = input === name ? validName(input.value) : !!normalizePhone(input.value);
@@ -159,21 +173,22 @@
       field.addEventListener('blur', () => validateContact(field));
     }
 
-    contact.addEventListener('submit', event => {
-      event.preventDefault();
+    function calculate(event) {
+      event?.preventDefault();
       if (!params) { clearContacts(); show(initial); return; }
       const valid = [name, phone].map(field => validateContact(field, true)).every(Boolean);
-      if (!valid || !contact.reportValidity()) {
-        contact.reportValidity();
-        return;
-      }
+      if (!reportControls(contact) || !valid) return;
       const [low, high] = quote(params);
       clearContacts();
       price.textContent = priceText(low) + ' — ' + priceText(high);
       renderSummary(details);
       status.textContent = 'Демонстрационная форма. Контактные данные не переданы и не сохранены.';
       show(result);
-    });
+    }
+    calculateButton.addEventListener('click', calculate);
+    for (const field of [name, phone]) {
+      field.addEventListener('keydown', event => { if (event.key === 'Enter') calculate(event); });
+    }
 
     function edit(event) {
       event?.preventDefault();
@@ -185,7 +200,10 @@
     }
     card.querySelector('[data-ahc-reset]')?.addEventListener('click', event => {
       event.preventDefault();
-      initial.reset();
+      for (const { control, value, checked } of defaults) {
+        control.value = value;
+        if (control.type === 'checkbox' || control.type === 'radio') control.checked = checked;
+      }
       updateRange();
       clearContacts();
       params = null;
