@@ -1,0 +1,457 @@
+/* Artson – compact first-screen estimate forms. The old photo classes and
+   the lower calculators are intentionally not restyled. */
+.artson-service-hero--calculator {
+  --ahc-blue: #155bb5;
+  --ahc-ink: #17212e;
+  --ahc-sub: #596575;
+  --ahc-line: #dfe6ee;
+  display: block;
+  isolation: isolate;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+  margin-top: 0;
+  background: #fff;
+}
+.artson-service-hero--calculator > .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+  padding-block: clamp(34px, 4vw, 54px);
+}
+.artson-service-hero--calculator > .container::before,
+.artson-service-hero--calculator > .container::after { display: none !important; content: none !important; }
+.artson-service-hero--calculator .artson-service-hero__copy {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.artson-service-hero--calculator h1 {
+  max-width: min(100%, 680px);
+  margin: 0 0 26px;
+  font-size: clamp(34px, 3.3vw, 52px);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.artson-service-hero--calculator .artson-service-hero__measure {
+  margin: 0 0 20px;
+}
+.artson-service-hero--calculator .artson-service-hero__benefits {
+  gap: 11px;
+  margin: 0 0 28px;
+}
+.artson-service-hero--calculator .artson-service-hero__trust {
+  max-width: 510px;
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Standalone form card: normal DOM flow, without image overlay or a preset
+   hero height, so changing a step can never clip/end up behind another block. */
+.artson-service-hero--calculator .ahc-card {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  justify-self: end;
+  margin: 0;
+  padding: clamp(24px, 3.1vw, 36px);
+  border: 1px solid #e5ebf2;
+  border-radius: 23px;
+  background: #fff;
+  color: var(--ahc-ink);
+  box-shadow: 0 12px 42px rgba(26, 50, 76, .10), 0 2px 6px rgba(26, 50, 76, .03);
+  box-sizing: border-box;
+  scroll-margin-top: 110px;
+}
+.ahc-card *, .ahc-card *::before, .ahc-card *::after { box-sizing: border-box; }
+.ahc-card [hidden] { display: none !important; }
+.ahc-card .ahc-header {
+  margin: 0;
+  min-width: 0;
+}
+.ahc-card .ahc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 24px;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  background: #eaf3ff;
+  color: var(--ahc-blue);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+.ahc-card .ahc-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 6px;
+}
+.ahc-card .ahc-header h2 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(23px, 2.1vw, 30px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.17;
+  color: var(--ahc-ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ahc-card .ahc-header p {
+  margin: 7px 0 0;
+  font-size: 14px;
+  color: var(--ahc-sub);
+  line-height: 1.42;
+}
+.ahc-card :is(.ahc-form, .ahc-contact, .ahc-result) {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 15px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.ahc-card .ahc-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 13px 13px;
+  min-width: 0;
+  margin: 0;
+}
+.ahc-card .ahc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ahc-card .ahc-field label,
+.ahc-card .ahc-field > .ahc-label {
+  display: block;
+  min-height: 17px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #364250;
+  overflow-wrap: break-word;
+}
+.ahc-card :is(select, input[type="text"], input[type="tel"], input[type="number"], input[type="email"], textarea) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--ahc-line);
+  border-radius: 10px;
+  box-shadow: none;
+  background-color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ahc-ink);
+  text-align: start;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ahc-card select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 31px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23596575' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ahc-card :is(select, input, textarea):focus-visible { outline: none; border-color: #3778c7; box-shadow: 0 0 0 3px rgba(21, 91, 181, .13); }
+.ahc-card :is(input,textarea)::placeholder { color: #7b8999; font-weight: 400; }
+.ahc-card .ahc-area-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+}
+.ahc-card .ahc-area-line input[type="number"] { padding-inline-end: 42px; -moz-appearance:textfield; }
+.ahc-card .ahc-area-line input::-webkit-inner-spin-button,
+.ahc-card .ahc-area-line input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ahc-card .ahc-area-line > span {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ahc-sub);
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+}
+.ahc-card input[type="range"] {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 16px;
+  padding: 0;
+  margin: 2px 0 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  accent-color: var(--ahc-blue);
+}
+.ahc-card input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: #d9e5f4; border-radius: 99px; }
+.ahc-card input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 17px; height: 17px; margin-top: -6px; background: var(--ahc-blue); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px var(--ahc-blue); }
+.ahc-card input[type="range"]::-moz-range-track { height: 5px; background: #d9e5f4; border-radius: 99px; }
+.ahc-card input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: var(--ahc-blue); box-shadow: 0 0 0 1px var(--ahc-blue); }
+.ahc-card .ahc-fixed {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid #ddeafa;
+  border-radius: 10px;
+  background: #f1f7ff;
+  color: #24598e;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ahc-card :is(.ahc-primary, .ahc-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 51px;
+  padding: 12px 16px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 999px !important;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, transform .15s ease, box-shadow .15s ease;
+}
+.ahc-card .ahc-primary {
+  background: linear-gradient(180deg,#327dd2 0%,#155bb5 62%,#15529f 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px rgba(21,91,181,.18) !important;
+}
+.ahc-card .ahc-secondary {
+  min-height: 43px;
+  background: #fff !important;
+  border-color: #d3e0ef !important;
+  color: var(--ahc-blue) !important;
+  box-shadow: none !important;
+}
+@media (hover: hover) {
+  .ahc-card .ahc-primary:hover { background: linear-gradient(180deg,#3b88db,#155bb5 62%,#0f488f) !important; box-shadow: 0 7px 20px rgba(21,91,181,.25) !important; }
+  .ahc-card .ahc-secondary:hover { background: #f1f7ff !important; }
+}
+.ahc-card :is(.ahc-primary,.ahc-secondary):active { transform: translateY(1px); }
+.ahc-card :is(.ahc-primary,.ahc-secondary,.ahc-back):focus-visible { outline: 2px solid var(--ahc-blue); outline-offset: 3px; }
+.ahc-card :is(.ahc-primary,.ahc-secondary):disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.ahc-card :is(.ahc-note,.ahc-status) {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--ahc-sub);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ahc-card .ahc-status:not(:empty) { border-radius: 9px; padding: 9px 10px; background: #f0f6ff; color: #285a93; }
+.ahc-card .ahc-back {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--ahc-blue);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ahc-card .ahc-price {
+  display: block;
+  border-radius: 13px;
+  border: 1px solid #e0ebf9;
+  background: #eef5ff;
+  padding: 14px 15px;
+  margin: 0;
+  color: #12549d;
+  line-height: 1.15;
+  font-size: clamp(21px, 2.2vw, 30px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ahc-card input[type="checkbox"] { accent-color: var(--ahc-blue); flex: 0 0 auto; }
+.ahc-card :is(.ahc-contact,.ahc-result) > :is(h3,h4,p) { margin: 0; }
+.ahc-card :is(.ahc-contact,.ahc-result) > :is(h3,h4) { font-weight: 700; font-size: 21px; line-height: 1.25; color: var(--ahc-ink); }
+.ahc-card .ahc-contact > p:not(.ahc-note) { font-size: 14px; line-height: 1.45; color: var(--ahc-sub); }
+.ahc-card .ahc-summary { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr); gap: 7px 12px; margin: 0; padding: 12px 0; border-block: 1px solid #e6edf4; font-size: 13px; line-height: 1.4; }
+.ahc-card .ahc-summary > div { display: contents; }
+.ahc-card .ahc-summary dt, .ahc-card .ahc-summary dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.ahc-card .ahc-summary dt { color: var(--ahc-sub); font-weight: 400; }
+.ahc-card .ahc-summary dd { text-align: right; color: var(--ahc-ink); font-weight: 600; }
+.ahc-card .ahc-result-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; }
+
+/* At mid widths the compact review row keeps all four linked scores in the
+   left column. Do not shrink the original laurels beyond their usable size. */
+@media (max-width: 1139px) {
+  .artson-service-hero--calculator .artson-service-hero__trust .first-rating { display: none !important; }
+  .artson-service-hero--calculator .artson-service-hero__trust .rating-top {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .artson-service-hero--calculator .rating-top .rating-top__item {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 35px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 5px 3px;
+    border-radius: 7px;
+    background: #f6f8fb;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .artson-service-hero--calculator .rating-top .rating-top__item img:first-child { width: auto !important; max-width: 17px; height: 16px; flex: 0 1 auto; }
+  .artson-service-hero--calculator .rating-top .rating-top__item img[alt="Рейтинг"] { width: 10px; height: 10px; }
+}
+@media (max-width: 900px) {
+  .artson-service-hero--calculator > .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 30px;
+  }
+  .artson-service-hero--calculator .artson-service-hero__copy {
+    width: 100%;
+    max-width: 620px;
+    justify-self: center;
+  }
+  .artson-service-hero--calculator .ahc-card { max-width: 620px; justify-self: center; }
+  .artson-service-hero--calculator h1 { font-size: clamp(30px,4.8vw,42px); margin-bottom: 20px; }
+  .artson-service-hero--calculator .artson-service-hero__benefits { margin-bottom: 18px; }
+}
+@media (max-width: 767px) {
+  .artson-service-hero--calculator {
+    width: calc(100% - 32px);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .artson-service-hero--calculator > .container {
+    padding-block: 22px 21px;
+    gap: 19px;
+    width: 100% !important;
+  }
+  .artson-service-hero--calculator h1 {
+    text-wrap: balance;
+    font-size: clamp(25px,7vw,33px);
+    font-weight: 750;
+    letter-spacing: -.027em;
+    line-height: 1.14;
+    margin: 0 0 13px;
+  }
+  .artson-service-hero--calculator .artson-mobile-hero-accent { color: #17212e; }
+  .artson-service-hero--calculator .artson-service-hero__measure { font-size: 15px; min-height: 29px; padding: 5px 12px; margin: 0 0 13px; }
+  .artson-service-hero--calculator .artson-service-hero__benefits {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px 8px;
+    margin: 0 0 17px;
+  }
+  .artson-service-hero--calculator .artson-service-hero__benefits li {
+    font-size: 12.5px;
+    gap: 5px;
+    line-height: 1.35;
+    color: #364250;
+    font-weight: 550;
+    margin: 0;
+    overflow-wrap: anywhere;
+    align-items: flex-start;
+  }
+  .artson-service-hero--calculator .artson-service-hero__benefits li::before { width: 16px; height: 16px; flex-basis: 16px; background-size: 13px 13px; }
+  .artson-service-hero--calculator .artson-service-hero__trust { max-width: none; }
+  .artson-service-hero--calculator .ahc-card { padding: 18px 15px; border-radius: 17px; gap: 15px; scroll-margin-top: 72px; box-shadow: 0 5px 22px rgba(26,50,76,.10); }
+  .ahc-card .ahc-kicker { margin: 0 0 8px; }
+  .ahc-card .ahc-header h2 { font-size: 23px; }
+  .ahc-card .ahc-header p { font-size: 13px; }
+  .ahc-card .ahc-fields { gap: 12px 9px; }
+  .ahc-card .ahc-field { gap: 5px; }
+  .ahc-card .ahc-field label { font-size: 12px; }
+  .ahc-card :is(select, input[type="text"],input[type="tel"],input[type="number"],input[type="email"],textarea) { font-size: 16px; padding-inline: 10px; min-height: 43px; }
+  .ahc-card select { padding-inline-end: 27px; background-position: right 7px center; background-size: 13px; }
+  .ahc-card .ahc-fixed { min-height: 43px; padding-inline: 9px; font-size: 14px; }
+  .ahc-card .ahc-area-line input[type="number"] { padding-inline-end: 35px; }
+  .ahc-card .ahc-area-line > span { right: 10px; }
+  .ahc-card .ahc-note { font-size: 11px; }
+  .ahc-card .ahc-price { font-size: 24px; }
+}
+@media (max-width: 359px) {
+  .artson-service-hero--calculator { width: calc(100% - 24px); }
+  .artson-service-hero--calculator h1 { font-size: 24px; }
+  .artson-service-hero--calculator .artson-service-hero__benefits li { font-size: 12px; }
+  .artson-service-hero--calculator .rating-top .rating-top__item { gap: 2px; font-size: 12px; }
+  .artson-service-hero--calculator .ahc-card { padding-inline: 13px; }
+  .ahc-card .ahc-fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .ahc-card * { transition: none !important; } }
