@@ -509,3 +509,6 @@ footer a.footer__rating:focus-visible { outline: 2px solid #155bb5; outline-offs
     .ahc-card select option::checkmark { order: 1; margin-inline-start: auto; color: #155bb5; }
   }
 }
+
+/* Match the neutral background of adjacent section panels. */
+#consultation .consultation { background-color: #f5f5f5 !important; }
