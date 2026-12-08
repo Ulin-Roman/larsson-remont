@@ -460,3 +460,52 @@
 /* Footer rating is a normal accessible link, with unchanged appearance. */
 footer a.footer__rating, footer a.footer__rating:hover, footer a.footer__rating:visited { color: inherit; text-decoration: none; cursor: pointer; }
 footer a.footer__rating:focus-visible { outline: 2px solid #155bb5; outline-offset: 4px; }
+
+/* Rounded browser-managed dropdowns, using customizable native selects where
+   supported. Touch devices and older browsers retain their native picker. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  @media (hover: hover) and (pointer: fine) {
+    .ahc-card select {
+      appearance: base-select;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .ahc-card select::picker(select) {
+      appearance: base-select;
+      margin-block: 5px;
+      border: 1px solid #dfe6ee;
+      border-radius: 12px;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 8px 24px rgba(23, 33, 46, .14);
+      color: #17212e;
+      max-height: min(320px, 60vh);
+      overflow: auto;
+    }
+    .ahc-card select::picker-icon { display: none; }
+    .ahc-card select option {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 36px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.3;
+      cursor: pointer;
+      white-space: normal;
+    }
+    .ahc-card select option:checked {
+      background: #edf5ff;
+      color: #155bb5;
+      font-weight: 600;
+    }
+    .ahc-card select option:hover,
+    .ahc-card select option:focus-visible {
+      background: #e4f0ff;
+      color: #155bb5;
+    }
+    .ahc-card select option::checkmark { order: 1; margin-inline-start: auto; color: #155bb5; }
+  }
+}
