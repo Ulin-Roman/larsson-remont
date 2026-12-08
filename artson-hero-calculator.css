@@ -228,9 +228,10 @@
   cursor: pointer;
   accent-color: var(--ahc-blue);
 }
-.ahc-card input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: #d9e5f4; border-radius: 99px; }
+.ahc-card input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: linear-gradient(to right, var(--ahc-blue) 0%, var(--ahc-blue) var(--ahc-fill, 0%), #d9e5f4 var(--ahc-fill, 0%), #d9e5f4 100%); border-radius: 99px; }
 .ahc-card input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 17px; height: 17px; margin-top: -6px; background: var(--ahc-blue); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px var(--ahc-blue); }
 .ahc-card input[type="range"]::-moz-range-track { height: 5px; background: #d9e5f4; border-radius: 99px; }
+.ahc-card input[type="range"]::-moz-range-progress { height: 5px; background: var(--ahc-blue); border-radius: 99px; }
 .ahc-card input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: var(--ahc-blue); box-shadow: 0 0 0 1px var(--ahc-blue); }
 .ahc-card .ahc-fixed {
   display: flex;
@@ -455,3 +456,7 @@
   .ahc-card .ahc-fields { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .ahc-card * { transition: none !important; } }
+
+/* Footer rating is a normal accessible link, with unchanged appearance. */
+footer a.footer__rating, footer a.footer__rating:hover, footer a.footer__rating:visited { color: inherit; text-decoration: none; cursor: pointer; }
+footer a.footer__rating:focus-visible { outline: 2px solid #155bb5; outline-offset: 4px; }

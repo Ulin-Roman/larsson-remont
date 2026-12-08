@@ -93,13 +93,20 @@
       }
     }
 
+    function paintRange() {
+      const min = Number(range.min), max = Number(range.max);
+      const percent = max > min ? Math.max(0, Math.min(100, (Number(range.value) - min) / (max - min) * 100)) : 0;
+      range.style.setProperty('--ahc-fill', percent + '%');
+    }
     function updateRange() {
       if (area.value !== '' && area.validity.valid) range.value = area.value;
+      paintRange();
     }
     area.addEventListener('input', updateRange);
     area.addEventListener('change', updateRange);
-    range.addEventListener('input', () => { area.value = range.value; });
-    range.addEventListener('change', () => { area.value = range.value; });
+    function syncRange() { area.value = range.value; paintRange(); }
+    range.addEventListener('input', syncRange);
+    range.addEventListener('change', syncRange);
 
     function label(control) {
       return control.dataset.label || LABELS[control.name] || control.name;
