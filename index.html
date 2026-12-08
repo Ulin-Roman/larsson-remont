@@ -640,13 +640,14 @@
   @media(max-width:600px){#ae-gallery .ae-gallery-stage{padding:0}#ae-gallery .ae-gallery-prev,#ae-gallery .ae-gallery-next{background:rgba(0,0,0,.57);width:40px;height:40px}#ae-gallery .ae-gallery-prev{left:6px}#ae-gallery .ae-gallery-next{right:6px}#ae-gallery .ae-gallery-caption{font-size:12px;padding-left:12px;padding-right:12px}#ae-gallery .ae-gallery-top{min-height:46px;padding-top:4px;padding-bottom:4px}}
   @media(prefers-reduced-motion:reduce){#ae-gallery button{transition:none}}
 </style>
+<script src="/larsson-remont/artson-photo-quality.js?v=20261208-1"></script>
 <script id="ae-gallery-fullscreen-js">
 (function(){
   'use strict';
   var section=document.querySelector('#portfolio');
   if(!section||section.dataset.aePhotoBound)return;
   section.dataset.aePhotoBound='true';
-  var cache=new Map(), states=new WeakMap(), dialog, image, counter, caption, status, close, previous, next;
+  var cache=new Map(), qualityCache=new Map(), states=new WeakMap(), initializedCards=new WeakSet(), dialog, image, counter, caption, status, close, previous, next;
   var frames=[], selected=0, restoreFocus=null, request=0, gesture=null;
   var required=[]; for(var r=1;r<=4;r++)['before','work','after'].forEach(function(s){required.push('r'+r+'-'+s)});
   function loadBundle(url){
@@ -660,7 +661,62 @@
     cache.set(url,promise);if(cache.size>8)cache.delete(cache.keys().next().value);
     return promise;
   }
-  function media(item){return loadBundle(item.bundle).then(function(data){return data[item.key]})}
+  function fallbackMedia(item){return loadBundle(item.bundle).then(function(data){return data[item.key]})}
+  // Opt-in manifest: only published, explicitly listed native image files may be requested.
+  // A failed high-resolution file transparently falls back to the existing photo bundle.
+  function qualityUrl(item){
+    var match=/^\/larsson-remont\/photos-([a-z0-9-]+)\.json$/.exec(item.bundle||'');
+    if(!match||!/^r[1-4]-(before|work|after)$/.test(item.key||''))return '';
+    var quality=window.ARTSON_PORTFOLIO_HQ, id=match[1]+'/'+item.key;
+    if(!quality||!Object.prototype.hasOwnProperty.call(quality,id))return '';
+    var name='hq-'+match[1]+'-'+item.key+'.webp';
+    return quality[id]===name?'/larsson-remont/'+name:'';
+  }
+  // A native HQ image is never used for a card or thumbnail: those variants
+  // are generated at smaller dimensions from the same visual.
+  function previewUrl(item,small){
+    var native=qualityUrl(item);
+    return native?native.replace('/hq-','/hq-'+(small?'thumb-':'preview-')):'';
+  }
+  function assignPhoto(img,src,onError){
+    img.onerror=null;
+    img.hidden=!src;
+    if(!src){img.removeAttribute('src');return;}
+    img.loading='lazy';img.decoding='async';
+    if(onError)img.onerror=function(){
+      // Ignore late events once this slot has been navigated elsewhere.
+      if(img.getAttribute('src')!==src)return;
+      img.onerror=null;onError();
+    };
+    if(img.getAttribute('src')!==src)img.src=src;
+  }
+  function qualityMedia(item){
+    var src=qualityUrl(item);
+    if(!src)return Promise.reject(Error('HQ photo unavailable'));
+    if(qualityCache.has(src)){
+      var saved=qualityCache.get(src);qualityCache.delete(src);qualityCache.set(src,saved);return saved;
+    }
+    var promise=new Promise(function(resolve,reject){
+      var preview=new Image();
+      preview.decoding='async';
+      preview.onload=function(){resolve(src)};
+      preview.onerror=function(){reject(Error('HQ photo failed'))};
+      preview.src=src;
+    }).catch(function(err){if(qualityCache.get(src)===promise)qualityCache.delete(src);throw err});
+    qualityCache.set(src,promise);
+    if(qualityCache.size>24)qualityCache.delete(qualityCache.keys().next().value);
+    return promise;
+  }
+  function media(item){
+    return qualityUrl(item)?qualityMedia(item).catch(function(){return fallbackMedia(item)}):fallbackMedia(item);
+  }
+  function preloadNeighbors(serial){
+    if(serial!==request||frames.length<2)return;
+    [-1,1].forEach(function(delta){
+      var neighbor=frames[(selected+delta+frames.length)%frames.length];
+      if(qualityUrl(neighbor))qualityMedia(neighbor).catch(function(){});
+    });
+  }
   function links(card){return Array.from(card.querySelectorAll('.ae-gallery-frames a[data-visual-frame]')).map(function(a){return {bundle:a.getAttribute('data-ae-bundle'),key:a.getAttribute('data-ae-key'),source:a.getAttribute('data-ae-fallback')||'',caption:a.getAttribute('data-caption')||'',stage:a.getAttribute('data-stage')||'',short:a.getAttribute('data-short')||''}})}
   function state(card){
     if(!states.has(card))states.set(card,{items:links(card),index:0,start:0,revision:0,swipe:null,suppressUntil:0});
@@ -675,8 +731,17 @@
       if(!item)return;
       button.dataset.aeIndex=String(index);button.setAttribute('aria-label',item.caption);button.setAttribute('aria-current',String(index===s.index));
       label.textContent=item.short;
-      if(item.source){thumb.hidden=false;thumb.src=item.source;}else{thumb.removeAttribute('src');thumb.hidden=true;}
-      if(load||cache.has(item.bundle))media(item).then(function(src){if(card.isConnected&&Number(button.dataset.aeIndex)===index){thumb.src=src;thumb.hidden=false}}).catch(function(){});
+      var preview=previewUrl(item,true);
+      function originalThumb(){
+        if(!card.isConnected||Number(button.dataset.aeIndex)!==index)return;
+        assignPhoto(thumb,item.source);
+        // Only request bundles for missing old miniatures after user interaction
+        // (or if that project's bundle has already been requested).
+        if(!item.source&&(load||cache.has(item.bundle)))fallbackMedia(item).then(function(src){
+          if(card.isConnected&&Number(button.dataset.aeIndex)===index)assignPhoto(thumb,src);
+        }).catch(function(){});
+      }
+      if(preview){assignPhoto(thumb,preview,originalThumb);}else{originalThumb();}
     });
     carousel.querySelector('[data-ae-action="thumb-prev"]').disabled=s.start===0;
     carousel.querySelector('[data-ae-action="thumb-next"]').disabled=s.start+4>=s.items.length;
@@ -686,13 +751,53 @@
     s.index=(index+s.items.length)%s.items.length;
     if(s.index<s.start||s.index>=s.start+4)s.start=Math.min(Math.floor(s.index/4)*4,Math.max(0,s.items.length-4));
     var revision=++s.revision, item=s.items[s.index], carousel=card.querySelector('.ae-photo-carousel'), opener=carousel.querySelector('.ae-photo-open'), photo=opener.querySelector('img'), label=opener.querySelector('.ae-stage-badge'), small=opener.querySelector('.ae-photo-status');
-    opener.dataset.aeIndex=String(s.index);opener.setAttribute('aria-label','Увеличить: '+item.caption);opener.href=item.source||item.bundle+'#'+item.key;
+    opener.dataset.aeIndex=String(s.index);opener.setAttribute('aria-label','Увеличить: '+item.caption);opener.href=qualityUrl(item)||item.source||item.bundle+'#'+item.key;
     label.textContent=item.stage; photo.alt=item.caption;
     small.hidden=!!item.source;small.textContent='Загрузка изображения…';
-    if(item.source){photo.src=item.source;photo.hidden=false}else{photo.removeAttribute('src');photo.hidden=true}
     carousel.querySelector('.ae-photo-count').textContent=(s.index+1)+' / '+s.items.length;
     showThumbs(card,s,true);
-    media(item).then(function(src){if(!card.isConnected||s.revision!==revision)return;photo.src=src;photo.hidden=false;small.hidden=true}).catch(function(){if(!card.isConnected||s.revision!==revision||item.source)return;small.textContent='Не удалось загрузить фото';small.hidden=false});
+    var preview=previewUrl(item,false);
+    function renderOriginal(initial){
+      if(!card.isConnected||s.revision!==revision)return;
+      assignPhoto(photo,item.source);
+      small.hidden=!!item.source;
+      // A mapped preview failure may still use a static fallback image.
+      if(preview&&item.source)return;
+      fallbackMedia(item).then(function(src){if(!card.isConnected||s.revision!==revision)return;assignPhoto(photo,src);small.hidden=true;}).catch(function(){if(!card.isConnected||s.revision!==revision||item.source)return;small.textContent='Не удалось загрузить фото';small.hidden=false});
+    }
+    if(preview){
+      small.hidden=true;
+      assignPhoto(photo,preview,function(){renderOriginal(false);});
+    }else{
+      // Preserve original bundle behavior on explicit interaction, not on initialization.
+      renderOriginal(true);
+    }
+  }
+  // Initial cards only need lightweight upgrades for mapped photos. Hidden
+  // cards keep browser lazy image loading, and old projects never request HQ.
+  function initializeCard(card){
+    if(initializedCards.has(card)||!card.querySelector('.ae-photo-carousel'))return;
+    initializedCards.add(card);
+    var s=state(card),item=s.items[0];
+    if(!item)return;
+    var carousel=card.querySelector('.ae-photo-carousel'),opener=carousel.querySelector('.ae-photo-open'),
+      photo=opener.querySelector('img'),preview=previewUrl(item,false);
+    if(preview){
+      opener.href=qualityUrl(item);
+      assignPhoto(photo,preview,function(){if(s.index===0)assignPhoto(photo,item.source);});
+    }
+    if(s.items.slice(0,4).some(function(frame){return !!previewUrl(frame,true)}))showThumbs(card,s,false);
+  }
+  function initializeCards(){
+    section.querySelectorAll('.portfolio-item').forEach(initializeCard);
+  }
+  initializeCards();
+  // The home service tabs replace all project card nodes; delegated events
+  // continue to work and these new preview nodes are initialized once each.
+  if(typeof MutationObserver==='function'){
+    new MutationObserver(function(records){
+      if(records.some(function(record){return Array.from(record.addedNodes).some(function(node){return node.nodeType===1&&(node.matches('.portfolio-item')||node.querySelector('.portfolio-item'))})}))initializeCards();
+    }).observe(section,{childList:true,subtree:true});
   }
   function galleryClose(){if(dialog&&dialog.open)dialog.close()}
   function createGallery(){
@@ -715,7 +820,7 @@
     var item=frames[selected],serial=++request;
     image.alt=item.caption;caption.textContent=item.caption;counter.textContent=(selected+1)+' / '+frames.length;previous.hidden=next.hidden=frames.length<2;
     if(item.source){image.src=item.source;image.hidden=false;status.hidden=true}else{image.removeAttribute('src');image.hidden=true;status.textContent='Загрузка изображения…';status.hidden=false}
-    media(item).then(function(src){if(serial!==request||frames[selected]!==item)return;image.src=src;image.hidden=false;status.hidden=true}).catch(function(){if(serial!==request||frames[selected]!==item||item.source)return;image.hidden=true;status.textContent='Не удалось загрузить изображение.';status.hidden=false});
+    media(item).then(function(src){if(serial!==request||frames[selected]!==item)return;image.src=src;image.hidden=false;status.hidden=true;preloadNeighbors(serial);}).catch(function(){if(serial!==request||frames[selected]!==item||item.source)return;image.hidden=true;status.textContent='Не удалось загрузить изображение.';status.hidden=false});
   }
   window.artsonOpenVisualGallery=function(el){
     var card=el.closest('.portfolio-item');if(!card||!card.querySelector('.ae-photo-carousel'))return true;
