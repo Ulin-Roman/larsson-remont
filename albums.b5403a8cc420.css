@@ -1,0 +1,149 @@
+/* Only the portfolio uses this secondary collection switch and player. */
+#main #portfolio .lp-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px 28px;
+  margin-bottom:22px;
+}
+html body #main #portfolio .lp-heading h2#heading-portfolio {margin:0!important}
+#portfolio .lp-controls,
+#portfolio .lp-collection,
+#portfolio .lp-controls button,
+#portfolio .lp-play {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+#portfolio .lp-controls {min-width:0;flex-wrap:wrap;justify-content:flex-start;gap:12px}
+#portfolio .lp-collection {
+  background:var(--lr-panel,#e0efff);
+  border-radius:17px;
+  padding:4px;
+  gap:2px;
+}
+#portfolio .lp-controls button,
+#portfolio .lp-play,
+#portfolio .lp-retry {
+  margin:0;
+  padding:8px 14px;
+  font:500 15px/1.3 var(--lr-type,Arial,sans-serif);
+  color:#344963;
+  border:1px solid transparent;
+  background:transparent;
+  border-radius:13px;
+  min-height:42px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+#portfolio .lp-controls .lp-count {
+  color:inherit;
+  font-size:.86em;
+  font-variant-numeric:tabular-nums;
+  opacity:.84;
+}
+#portfolio .lp-collection [aria-pressed=true] {
+  background:#fff;
+  box-shadow:0 1px 3px #15395b24,0 3px 8px #183e6f12;
+  color:#121c29;
+}
+#portfolio .lp-controls .lp-video-filter {
+  background:#fff;
+  border-color:#c3d5eb;
+  border-radius:15px;
+  color:#154f99;
+  min-height:46px;
+}
+#portfolio .lp-controls .lp-video-filter[aria-pressed=true] {
+  background:#145cbd;
+  color:white;
+  border-color:#145cbd;
+}
+#main #portfolio .lp-play {
+  position:absolute;
+  bottom:12px;
+  left:12px;
+  z-index:3;
+  min-height:40px;
+  padding:8px 15px 8px 11px;
+  background:#102037d9;
+  color:white;
+  font-size:14px;
+  line-height:1;
+  border-color:#ffffff36;
+  border-radius:12px;
+}
+#main #portfolio .lp-play svg, #portfolio .lp-video-filter svg {width:16px;height:16px;flex-shrink:0}
+#portfolio .lp-retry {color:#1356a8;text-decoration:underline;padding:0}
+#main #portfolio :is(.lp-controls button,.lp-retry):focus-visible {
+  outline:2px solid #185bbb;
+  outline-offset:2px;
+}
+#main #portfolio .lp-play:focus-visible, .lp-movie button:focus-visible {
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+@media (hover:hover) {
+  #portfolio .lp-collection [aria-pressed=false]:hover {background:#fff8}
+  #portfolio .lp-controls .lp-video-filter:hover {border-color:#1f61b7}
+  #main #portfolio .lp-play:hover {background:#1359b9}
+}
+@media (max-width:767px) {
+  #main #portfolio .lp-heading {margin-bottom:14px}
+  #portfolio .lp-controls {width:100%;gap:8px;justify-content:space-between}
+  #portfolio .lp-collection {flex-grow:1}
+  #portfolio .lp-controls button {font-size:14px;padding-inline:9px;gap:5px}
+  #portfolio .lp-collection button {flex-grow:1}
+  #main #portfolio .lp-play {bottom:8px;left:8px;padding:8px 12px 8px 8px;gap:5px;min-height:40px}
+  #portfolio.ae-service-visuals .lp-controls {width:auto}
+}
+@media (max-width:431px) {
+  #portfolio .lp-controls button {font-size:13px;padding-inline:5px;gap:4px}
+  #portfolio .lp-controls .lp-video-filter {padding-inline:7px}
+}
+@media (max-width:389px) {
+  #portfolio .lp-controls {gap:6px}
+  #portfolio .lp-controls .lp-video-filter .lp-count {display:none}
+  #portfolio .lp-controls .lp-video-filter svg {display:none}
+}
+@media (max-width:344px) {
+  #portfolio .lp-controls button {font-size:12px;padding-inline:3px}
+}
+html.lp-playing,html.lp-playing body {overflow:hidden}
+dialog.lp-movie {
+  width:min(94vw,1080px);
+  max-width:calc(100vw - 20px);
+  max-height:94vh;
+  max-height:94dvh;
+  margin:auto;
+  padding:0;
+  background:#0b1525;
+  color:#fff;
+  border:0;
+  border-radius:16px;
+  box-shadow:0 12px 60px #0005;
+  font:500 16px/1.35 var(--lr-type,Arial,sans-serif);
+  overscroll-behavior:contain;
+}
+dialog.lp-movie::backdrop {background:#081528c9;backdrop-filter:blur(4px)}
+.lp-movie .lp-movie-bar {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 18px}
+.lp-movie .lp-movie-bar span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-movie .lp-movie-bar button {
+  width:44px;
+  height:44px;
+  padding:0;
+  flex:none;
+  background:transparent;
+  border:none;
+  border-radius:10px;
+  color:inherit;
+  font:400 32px/1 Arial,sans-serif;
+  cursor:pointer;
+}
+.lp-movie video {display:block;width:100%;aspect-ratio:16/9;max-height:calc(94vh - 56px);max-height:calc(94dvh - 56px);object-fit:contain;background:#000}
+.lp-movie .lp-movie-error {padding:40px 18px;margin:0;text-align:center;color:#fff}
+.lp-movie .lp-movie-error a {color:#bddcff;text-decoration:underline}
+html body #main #portfolio [hidden],
+dialog.lp-movie [hidden] {display:none!important}
