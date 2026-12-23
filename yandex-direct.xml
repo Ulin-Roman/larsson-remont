@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2026-12-23 11:18">
+  <shop>
+    <name>Larsson</name>
+    <company>Larsson</company>
+    <url>https://remont-pod-kluch-v-dom.ru/</url>
+    <currencies>
+      <currency id="RUB" rate="1" />
+    </currencies>
+    <categories>
+      <category id="1">Ремонт квартир под ключ с материалами в Москве</category>
+      <category id="2">Капитальный ремонт квартир в Москве</category>
+      <category id="3">Дизайнерский ремонт квартир в Москве</category>
+      <category id="4">Ремонт квартир с материалами в Москве</category>
+      <category id="5">Ремонт квартир в новостройках Москвы</category>
+      <category id="6">Ремонт квартир на вторичном рынке в Москве</category>
+      <category id="7">Ремонт однокомнатных квартир в Москве</category>
+      <category id="8">Ремонт двухкомнатных квартир в Москве</category>
+      <category id="9">Ремонт трёхкомнатных квартир в Москве</category>
+    </categories>
+    <offers>
+      <offer id="1" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/</url>
+        <categoryId>1</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-1-2ad1ca5bab4b.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-2-4d5fa544817c.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-3-bc123966c548.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-4-c52a3bfc606f.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-00-1-ac0a4f55ad4d.webp</picture>
+        <name>Ремонт квартир под ключ с материалами в Москве</name>
+        <description>Бесплатно замерим квартиру и составим смету. Оплата по этапам после приёмки работ.</description>
+        <collectionId>1</collectionId>
+      </offer>
+      <offer id="2" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/kapitalnyj-remont.html</url>
+        <categoryId>2</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-1-de03f90fa4b4.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-2-681fe26bc44e.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-3-c63500b03d13.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-4-5401e1947263.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-30-1-c16c121dde7a.webp</picture>
+        <name>Капитальный ремонт квартир в Москве</name>
+        <description>От демонтажа до чистовой отделки. Замер бесплатно, гарантия по договору до 3 лет.</description>
+        <collectionId>2</collectionId>
+      </offer>
+      <offer id="3" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/dizajnerskij-remont.html</url>
+        <categoryId>3</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-1-6438de608696.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-2-bc0b8d988e3c.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-3-b5c40bf0a0bf.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-4-903efa364a58.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-01-1-62291cb3d8a2.webp</picture>
+        <name>Дизайнерский ремонт квартир в Москве</name>
+        <description>Разработаем дизайн-проект и выполним отделку. Посмотрите фото готовых интерьеров.</description>
+        <collectionId>3</collectionId>
+      </offer>
+      <offer id="4" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-s-materialami.html</url>
+        <categoryId>4</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-1-3f11d6750c4d.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-2-a7a2ba65bd45.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-3-ff54025d3d46.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-4-b4db02de370d.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-25-1-572c1d155ded.webp</picture>
+        <name>Ремонт квартир с материалами в Москве</name>
+        <description>Поможем подобрать черновые и чистовые материалы. Рассчитайте стоимость на сайте.</description>
+        <collectionId>4</collectionId>
+      </offer>
+      <offer id="5" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-novostrojki.html</url>
+        <categoryId>5</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-1-842c618bec91.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-2-68f245903206.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-3-f6b38de31205.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-4-f0c7a62fdf22.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-27-1-2c241acb7492.webp</picture>
+        <name>Ремонт квартир в новостройках Москвы</name>
+        <description>Сделаем ремонт в новой квартире под ключ. Составим смету после бесплатного замера.</description>
+        <collectionId>5</collectionId>
+      </offer>
+      <offer id="6" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-vtorichki.html</url>
+        <categoryId>6</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-1-1fba45743f0d.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-2-a163a6b34bbc.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-3-7da5bb2c7a0f.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-4-056f6da04c36.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-23-1-b36ca3e66da9.webp</picture>
+        <name>Ремонт квартир на вторичном рынке в Москве</name>
+        <description>Обновим отделку и коммуникации. Оплата по этапам после приёмки работ.</description>
+        <collectionId>6</collectionId>
+      </offer>
+      <offer id="7" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-odnokomnatnoj-kvartiry.html</url>
+        <categoryId>7</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-1-53534f336d14.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-2-34dcf1703d76.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-3-eb5c7b1551c3.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-4-7c89d49a9853.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-18-1-9b9d5042da39.webp</picture>
+        <name>Ремонт однокомнатных квартир в Москве</name>
+        <description>Посмотрите примеры ремонта однокомнатных квартир и рассчитайте стоимость на сайте.</description>
+        <collectionId>7</collectionId>
+      </offer>
+      <offer id="8" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-dvuhkomnatnoj-kvartiry.html</url>
+        <categoryId>8</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-1-b0812420a3b2.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-2-ba080d7c901b.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-3-20d8bfeadf22.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-4-974828d7f207.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-05-1-3ac0a76de2a8.webp</picture>
+        <name>Ремонт двухкомнатных квартир в Москве</name>
+        <description>Подготовим смету для вашей двухкомнатной квартиры. Замер бесплатно.</description>
+        <collectionId>8</collectionId>
+      </offer>
+      <offer id="9" available="true">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-trehkomnatnoj-kvartiry.html</url>
+        <categoryId>9</categoryId>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-1-1a602130a882.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-2-5aaf198f5e97.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-3-15bf4ce12a9c.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-4-00e88e82bab0.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-16-1-461a0123d6c0.webp</picture>
+        <name>Ремонт трёхкомнатных квартир в Москве</name>
+        <description>Рассчитаем ремонт трёхкомнатной квартиры под ключ. Гарантия по договору до 3 лет.</description>
+        <collectionId>9</collectionId>
+      </offer>
+    </offers>
+    <collections>
+      <collection id="1">
+        <url>https://remont-pod-kluch-v-dom.ru/</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-1-2ad1ca5bab4b.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-2-4d5fa544817c.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-3-bc123966c548.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-02-4-c52a3bfc606f.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-00-1-ac0a4f55ad4d.webp</picture>
+        <name>Ремонт квартир под ключ с материалами в Москве</name>
+        <description>Бесплатно замерим квартиру и составим смету. Оплата по этапам после приёмки работ.</description>
+      </collection>
+      <collection id="2">
+        <url>https://remont-pod-kluch-v-dom.ru/kapitalnyj-remont.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-1-de03f90fa4b4.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-2-681fe26bc44e.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-3-c63500b03d13.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-34-4-5401e1947263.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-30-1-c16c121dde7a.webp</picture>
+        <name>Капитальный ремонт квартир в Москве</name>
+        <description>От демонтажа до чистовой отделки. Замер бесплатно, гарантия по договору до 3 лет.</description>
+      </collection>
+      <collection id="3">
+        <url>https://remont-pod-kluch-v-dom.ru/dizajnerskij-remont.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-1-6438de608696.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-2-bc0b8d988e3c.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-3-b5c40bf0a0bf.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-03-4-903efa364a58.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-01-1-62291cb3d8a2.webp</picture>
+        <name>Дизайнерский ремонт квартир в Москве</name>
+        <description>Разработаем дизайн-проект и выполним отделку. Посмотрите фото готовых интерьеров.</description>
+      </collection>
+      <collection id="4">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-s-materialami.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-1-3f11d6750c4d.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-2-a7a2ba65bd45.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-3-ff54025d3d46.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-21-4-b4db02de370d.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-25-1-572c1d155ded.webp</picture>
+        <name>Ремонт квартир с материалами в Москве</name>
+        <description>Поможем подобрать черновые и чистовые материалы. Рассчитайте стоимость на сайте.</description>
+      </collection>
+      <collection id="5">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-novostrojki.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-1-842c618bec91.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-2-68f245903206.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-3-f6b38de31205.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-39-4-f0c7a62fdf22.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-27-1-2c241acb7492.webp</picture>
+        <name>Ремонт квартир в новостройках Москвы</name>
+        <description>Сделаем ремонт в новой квартире под ключ. Составим смету после бесплатного замера.</description>
+      </collection>
+      <collection id="6">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-vtorichki.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-1-1fba45743f0d.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-2-a163a6b34bbc.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-3-7da5bb2c7a0f.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-10-4-056f6da04c36.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-23-1-b36ca3e66da9.webp</picture>
+        <name>Ремонт квартир на вторичном рынке в Москве</name>
+        <description>Обновим отделку и коммуникации. Оплата по этапам после приёмки работ.</description>
+      </collection>
+      <collection id="7">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-odnokomnatnoj-kvartiry.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-1-53534f336d14.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-2-34dcf1703d76.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-3-eb5c7b1551c3.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-07-4-7c89d49a9853.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-18-1-9b9d5042da39.webp</picture>
+        <name>Ремонт однокомнатных квартир в Москве</name>
+        <description>Посмотрите примеры ремонта однокомнатных квартир и рассчитайте стоимость на сайте.</description>
+      </collection>
+      <collection id="8">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-dvuhkomnatnoj-kvartiry.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-1-b0812420a3b2.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-2-ba080d7c901b.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-3-20d8bfeadf22.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-09-4-974828d7f207.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-05-1-3ac0a76de2a8.webp</picture>
+        <name>Ремонт двухкомнатных квартир в Москве</name>
+        <description>Подготовим смету для вашей двухкомнатной квартиры. Замер бесплатно.</description>
+      </collection>
+      <collection id="9">
+        <url>https://remont-pod-kluch-v-dom.ru/remont-trehkomnatnoj-kvartiry.html</url>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-1-1a602130a882.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-2-5aaf198f5e97.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-3-15bf4ce12a9c.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-40-4-00e88e82bab0.webp</picture>
+        <picture>https://remont-pod-kluch-v-dom.ru/larsson-remont/hq-fresh-real-16-1-461a0123d6c0.webp</picture>
+        <name>Ремонт трёхкомнатных квартир в Москве</name>
+        <description>Рассчитаем ремонт трёхкомнатной квартиры под ключ. Гарантия по договору до 3 лет.</description>
+      </collection>
+    </collections>
+  </shop>
+</yml_catalog>
